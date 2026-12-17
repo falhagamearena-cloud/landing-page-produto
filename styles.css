@@ -1,0 +1,250 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Pollux RaaS — industrial premium design system.
+ * Near-black canvas, intense orange accent, white typography.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-service: var(--service);
+  --color-auxiliary: var(--auxiliary);
+  --color-return-flow: var(--return-flow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-steel: var(--steel);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  --background: oklch(0.13 0.004 60);
+  --foreground: oklch(0.98 0 0);
+  --surface: oklch(0.17 0.005 60);
+  --surface-2: oklch(0.21 0.006 60);
+  --card: oklch(0.17 0.005 60);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.17 0.005 60);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.68 0.196 42);
+  --primary-foreground: oklch(0.14 0.01 40);
+  --primary-soft: oklch(0.78 0.14 55);
+  --secondary: oklch(0.24 0.006 60);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.24 0.006 60);
+  --muted-foreground: oklch(0.68 0.008 60);
+  --accent: oklch(0.62 0.13 240);
+  --accent-foreground: oklch(0.98 0 0);
+  --steel: oklch(0.55 0.02 240);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.68 0.196 42);
+  --service: oklch(0.88 0.198 102);
+  --auxiliary: oklch(0.72 0.012 240);
+  --return-flow: oklch(0.58 0.19 258);
+  --challenge-photo-veil: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 94%, transparent) 18%, color-mix(in oklab, var(--background) 62%, transparent) 38%, color-mix(in oklab, var(--background) 18%, transparent) 58%, transparent 76%), linear-gradient(0deg, var(--background) 0%, transparent 26%), linear-gradient(180deg, var(--background) 0%, transparent 20%), radial-gradient(120% 90% at 76% 58%, transparent 45%, color-mix(in oklab, var(--background) 50%, transparent) 100%);
+  --challenge-photo-veil-sm: linear-gradient(90deg, var(--background) 0%, color-mix(in oklab, var(--background) 96%, transparent) 26%, color-mix(in oklab, var(--background) 88%, transparent) 50%, color-mix(in oklab, var(--background) 60%, transparent) 74%, transparent 94%), linear-gradient(0deg, var(--background) 0%, transparent 32%), linear-gradient(180deg, var(--background) 0%, transparent 26%);
+}
+
+@utility challenge-photo-veil {
+  background: var(--challenge-photo-veil);
+  @media (max-width: 1023px) {
+    background: var(--challenge-photo-veil-sm);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: var(--color-background);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+@utility rule-top {
+  border-top: 1px solid var(--color-border);
+}
+
+@utility glow-orange {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-primary) 35%, transparent),
+    0 18px 60px -20px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
+@utility panel {
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in oklab, var(--color-surface) 92%, transparent),
+      color-mix(in oklab, var(--color-background) 92%, transparent)
+    );
+  border: 1px solid var(--color-border);
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--color-primary) 55%, transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 24px 60px -32px color-mix(in oklab, var(--color-primary) 70%, transparent);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, white 5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, white 5%, transparent) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
+
+@keyframes float-spark {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-140px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 10mm; }
+  .report-print { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .report-print section { break-inside: avoid; }
+}
+
+/*
+ * Balão de chat do HubSpot: desligado.
+ * O script de rastreamento continua carregando; apenas o widget de conversa
+ * (bolinha + painel) fica fora da tela em qualquer largura.
+ */
+[id*="hubspot-messages"],
+[class*="hubspot-messages"],
+[id*="hubspot-conversations"],
+[class*="hubspot-conversations"],
+[id^="hs-web-interactives"],
+iframe[src*="conversations-embed"],
+iframe[src*="chat-widget"] {
+  display: none !important;
+  pointer-events: none !important;
+}

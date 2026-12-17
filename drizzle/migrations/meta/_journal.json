@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790946556257,
+      "tag": "0000_create_raas_defender_scores",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793709723488,
+      "tag": "0001_create_page_views",
+      "breakpoints": true
+    }
+  ]
+}

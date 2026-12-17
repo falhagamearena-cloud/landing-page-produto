@@ -1,0 +1,16 @@
+<!-- RaaS Defender · cole este bloco num elemento "Raw HTML" (HTML bruto) do WPBakery.
+     O jogo deve estar em https://pollux.com.br/raas-defender/ (pasta enviada por FTP).
+     No celular, o quadro vira um botão que abre o jogo em tela cheia. -->
+<style>
+  .raas-game{width:100%;max-width:1460px;margin:0 auto}
+  .raas-game iframe{display:block;width:100%;height:min(92vh,980px);border:0;border-radius:12px;background:#08111d}
+  .raas-game .raas-open{display:none}
+  @media (max-width:900px){
+    .raas-game iframe{display:none}
+    .raas-game .raas-open{display:block;text-align:center;padding:18px 20px;border-radius:10px;background:#ffb81c;color:#1a1300;font-weight:700;text-decoration:none;font-size:18px}
+  }
+</style>
+<div class="raas-game">
+  <iframe src="/raas-defender/index.html" title="RaaS Defender · jogo da Pollux" loading="lazy" allow="fullscreen"></iframe>
+  <a class="raas-open" href="/raas-defender/index.html">Jogar RaaS Defender ▶</a>
+</div>

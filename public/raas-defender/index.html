@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="RaaS Defender: monte sua fábrica com robôs no modelo Robot as a Service da Pollux.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<title>RaaS Defender</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 width=%22256%22 height=%22256%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2316427a%22/%3E%3Cstop offset=%221%22 stop-color=%22%2308111d%22/%3E%3C/linearGradient%3E%3CradialGradient id=%22glow%22 cx=%22.62%22 cy=%22.3%22 r=%22.6%22%3E%3Cstop offset=%220%22 stop-color=%22%232e8bff%22 stop-opacity=%22.45%22/%3E%3Cstop offset=%221%22 stop-color=%22%232e8bff%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3CclipPath id=%22c%22%3E%3Crect width=%22256%22 height=%22256%22 rx=%2254%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path=%22url(%23c)%22%3E%3Crect width=%22256%22 height=%22256%22 fill=%22url(%23bg)%22/%3E%3Crect width=%22256%22 height=%22256%22 fill=%22url(%23glow)%22/%3E%3C!-- hazard band --%3E%3Crect y=%22212%22 width=%22256%22 height=%2244%22 fill=%22%23ffb81c%22/%3E%3Cg fill=%22%230a1320%22%3E%3Cpolygon points=%22-20,256 8,212 32,212 4,256%22/%3E%3Cpolygon points=%2236,256 64,212 88,212 60,256%22/%3E%3Cpolygon points=%2292,256 120,212 144,212 116,256%22/%3E%3Cpolygon points=%22148,256 176,212 200,212 172,256%22/%3E%3Cpolygon points=%22204,256 232,212 256,212 228,256%22/%3E%3Cpolygon points=%22260,256 288,212 312,212 284,256%22/%3E%3C/g%3E%3C!-- conveyor --%3E%3Crect x=%22-10%22 y=%22178%22 width=%22276%22 height=%2234%22 fill=%22%234b5b6f%22 stroke=%22%230a1320%22 stroke-width=%227%22/%3E%3Cg stroke=%22%230a1320%22 stroke-width=%227%22%3E%3Cline x1=%2230%22 y1=%22182%22 x2=%2230%22 y2=%22208%22/%3E%3Cline x1=%2270%22 y1=%22182%22 x2=%2270%22 y2=%22208%22/%3E%3Cline x1=%22110%22 y1=%22182%22 x2=%22110%22 y2=%22208%22/%3E%3Cline x1=%22150%22 y1=%22182%22 x2=%22150%22 y2=%22208%22/%3E%3Cline x1=%22190%22 y1=%22182%22 x2=%22190%22 y2=%22208%22/%3E%3Cline x1=%22230%22 y1=%22182%22 x2=%22230%22 y2=%22208%22/%3E%3C/g%3E%3C!-- product box --%3E%3Cpolygon points=%22150,140 162,130 214,130 202,140%22 fill=%22%23dcb27c%22 stroke=%22%230a1320%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Cpolygon points=%22202,140 214,130 214,168 202,178%22 fill=%22%23a97d49%22 stroke=%22%230a1320%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Crect x=%22150%22 y=%22140%22 width=%2252%22 height=%2238%22 fill=%22%23c89b62%22 stroke=%22%230a1320%22 stroke-width=%226%22 stroke-linejoin=%22round%22/%3E%3Crect x=%22170%22 y=%22140%22 width=%2212%22 height=%2238%22 fill=%22%23fff%22 opacity=%22.3%22/%3E%3C!-- cobot base --%3E%3Crect x=%2234%22 y=%22166%22 width=%2276%22 height=%2216%22 rx=%224%22 fill=%22%236b7888%22 stroke=%22%230a1320%22 stroke-width=%226%22/%3E%3Crect x=%2248%22 y=%22118%22 width=%2248%22 height=%2250%22 fill=%22%23dfe6ee%22 stroke=%22%230a1320%22 stroke-width=%226%22/%3E%3Crect x=%2251%22 y=%22140%22 width=%2242%22 height=%229%22 fill=%22%232e8bff%22/%3E%3Cellipse cx=%2272%22 cy=%22118%22 rx=%2224%22 ry=%228%22 fill=%22%23f6f8fb%22 stroke=%22%230a1320%22 stroke-width=%226%22/%3E%3C!-- upper arm --%3E%3Cline x1=%2272%22 y1=%22104%22 x2=%22122%22 y2=%2244%22 stroke=%22%230a1320%22 stroke-width=%2238%22 stroke-linecap=%22round%22/%3E%3Cline x1=%2272%22 y1=%22104%22 x2=%22122%22 y2=%2244%22 stroke=%22%23eef2f6%22 stroke-width=%2226%22 stroke-linecap=%22round%22/%3E%3Cline x1=%2268%22 y1=%2294%22 x2=%22110%22 y2=%2244%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22 opacity=%22.8%22/%3E%3Ccircle cx=%2272%22 cy=%22104%22 r=%2221%22 fill=%22%23eef2f6%22 stroke=%22%230a1320%22 stroke-width=%226%22/%3E%3Ccircle cx=%2272%22 cy=%22104%22 r=%2211%22 fill=%22%232e8bff%22 stroke=%22%230a1320%22 stroke-width=%224%22/%3E%3C!-- forearm --%3E%3Cline x1=%22122%22 y1=%2244%22 x2=%22176%22 y2=%2286%22 stroke=%22%230a1320%22 stroke-width=%2232%22 stroke-linecap=%22round%22/%3E%3Cline x1=%22122%22 y1=%2244%22 x2=%22176%22 y2=%2286%22 stroke=%22%23eef2f6%22 stroke-width=%2220%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22122%22 cy=%2244%22 r=%2218%22 fill=%22%23eef2f6%22 stroke=%22%230a1320%22 stroke-width=%226%22/%3E%3Ccircle cx=%22122%22 cy=%2244%22 r=%229%22 fill=%22%232e8bff%22 stroke=%22%230a1320%22 stroke-width=%224%22/%3E%3C!-- wrist %2B gripper --%3E%3Cline x1=%22176%22 y1=%2286%22 x2=%22176%22 y2=%22108%22 stroke=%22%230a1320%22 stroke-width=%2222%22 stroke-linecap=%22round%22/%3E%3Cline x1=%22176%22 y1=%2286%22 x2=%22176%22 y2=%22108%22 stroke=%22%23cfd6de%22 stroke-width=%2211%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%22176%22 cy=%2286%22 r=%2213%22 fill=%22%23eef2f6%22 stroke=%22%230a1320%22 stroke-width=%226%22/%3E%3Ccircle cx=%22176%22 cy=%2286%22 r=%226%22 fill=%22%232e8bff%22/%3E%3Crect x=%22158%22 y=%22106%22 width=%2236%22 height=%2210%22 rx=%223%22 fill=%22%233a4350%22 stroke=%22%230a1320%22 stroke-width=%225%22/%3E%3Cline x1=%22164%22 y1=%22116%22 x2=%22164%22 y2=%22128%22 stroke=%22%230a1320%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cline x1=%22188%22 y1=%22116%22 x2=%22188%22 y2=%22128%22 stroke=%22%230a1320%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3C!-- sparkle --%3E%3Cpath d=%22M214 34 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z%22 fill=%22%23ffb81c%22 stroke=%22%230a1320%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Crect x=%224%22 y=%224%22 width=%22248%22 height=%22248%22 rx=%2250%22 fill=%22none%22 stroke=%22%230a1320%22 stroke-width=%228%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: HUD bar + turn forecast strip on top, factory floor canvas (assembly, intralogistics, control tower) as the stage, equipment rail on the right (stacks below on phones). Single dark industrial look by choice. */
+:root{
+  color-scheme:dark;
+  --bg:#08111d; --floor:#0d1929; --panel:#112136; --panel2:#172d47; --line:#24425f;
+  --fg:#e9f0f8; --muted:#8ea4bd; --blue:#2e8bff; --navy:#0b2a52; --amber:#ffb81c;
+  --danger:#ff5b4f; --ok:#34d399; --violet:#a78bfa; --people:#fb923c;
+  --font-d:"Chakra Petch","Segoe UI",system-ui,sans-serif;
+  --font-b:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:14px;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+input{font:inherit;color:var(--fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#app{display:flex;flex-direction:column;min-height:100%;padding-block:12px;padding-inline:16px;gap:10px;box-sizing:border-box;max-width:1460px;margin:0 auto}
+
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.brand{display:flex;align-items:baseline;gap:8px;margin-right:auto}
+.brand b{font-family:var(--font-d);font-weight:700;font-size:21px;letter-spacing:.04em}
+.brand b span{color:var(--amber)}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 10px;display:flex;flex-direction:column;min-width:82px}
+.chip label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.chip output{font-family:var(--font-m);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.chip.warn{border-color:var(--danger)}
+.chip.warn output{color:var(--danger)}
+.share-bar{height:3px;background:var(--line);border-radius:2px;margin-top:3px;overflow:hidden}
+.share-bar i{display:block;height:100%;background:var(--ok);width:100%;transition:width .3s}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:600;font-size:13px}
+.btn:hover:not(:disabled){border-color:var(--blue)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.primary{background:var(--amber);color:#1a1300;border-color:var(--amber);font-family:var(--font-d);letter-spacing:.04em;text-transform:uppercase;opacity:1}
+.btn.primary:disabled{background:var(--panel2);color:var(--muted);border-color:var(--line)}
+.btn.primary.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,184,28,.18)}}
+.btn.on{border-color:var(--amber);color:var(--amber)}
+.btn.danger{border-color:rgba(255,91,79,.6)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{background:var(--panel);border:0;padding:7px 9px;font-size:12px;font-weight:600;color:var(--muted)}
+.lang button.on{background:var(--navy);color:var(--fg)}
+
+.forecast{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;padding:8px 12px}
+.forecast .ttl{font-family:var(--font-d);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.forecast .kv{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--muted)}
+.forecast .kv b{font-family:var(--font-m);font-size:14px;color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.forecast .kv.need b{color:var(--amber)}
+.pill{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;border:1px solid}
+.pill.ok{color:var(--ok);border-color:var(--ok)} .pill.tight{color:var(--amber);border-color:var(--amber)} .pill.short{color:var(--danger);border-color:var(--danger)}
+.forecast small{color:var(--muted);font-size:11px;margin-left:auto}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:12px;align-items:start}
+.board{position:relative;display:flex;justify-content:center;min-width:0}
+canvas#game{display:block;border-radius:8px;border:1px solid var(--line);touch-action:none;background:var(--floor)}
+.stall{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--danger);color:#1b0503;font-weight:700;font-family:var(--font-d);letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:6px 12px;font-size:13px;pointer-events:none}
+
+.shop{display:flex;flex-direction:column;gap:9px;min-width:0}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mode button{background:var(--panel);border:0;padding:9px 6px;font-weight:600;font-size:13px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px}
+.mode button small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.mode button.on{background:var(--navy);color:var(--fg);box-shadow:inset 0 -3px 0 var(--amber)}
+.shop h2{font-family:var(--font-d);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:4px 0 0;display:flex;align-items:center;gap:8px}
+.shop h2 i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.shop h2 em{font-style:normal;font-family:var(--font-b);font-size:10px;letter-spacing:.06em;color:var(--people);border:1px solid var(--people);border-radius:3px;padding:0 5px}
+.cards{display:grid;grid-template-columns:1fr;gap:6px}
+.card{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.card:hover{border-color:var(--blue)}
+.card.sel{border-color:var(--amber);background:var(--panel2)}
+.card.poor .pr .act{color:var(--danger)}
+.card .lock{display:none}
+.card.locked{opacity:.45}
+.card.locked:hover{border-color:var(--line)}
+.card.locked .lock{display:block;width:max-content;margin-top:3px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(255,184,28,.6);border-radius:3px;padding:0 5px}
+.card canvas{width:48px;height:48px}
+.card .nm{font-weight:600;font-size:14px;line-height:1.2}
+.card .key{font-family:var(--font-m);font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:4px}
+.card .pr{text-align:right;font-family:var(--font-m);font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .pr div{color:var(--muted);font-size:11px}
+.card .pr .act{color:var(--fg);font-size:13px;font-weight:600}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:96px}
+.info h3{margin:0;font-family:var(--font-d);font-size:16px}
+.info p{margin:0;color:var(--muted);line-height:1.45}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:12px}
+.info dt{color:var(--muted)} .info dd{margin:0;font-family:var(--font-m);text-align:right}
+.info .row{display:flex;flex-direction:column;gap:6px}
+.badge{align-self:flex-start;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border-radius:4px;padding:2px 6px;border:1px solid var(--line)}
+.badge.rent{color:var(--amber);border-color:var(--amber)}
+.badge.staff{color:var(--people);border-color:var(--people)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend canvas{width:26px;height:26px}
+.legend p{grid-column:1/-1;margin:0;line-height:1.4}
+.legend p i{display:inline-block;width:18px;height:5px;border-radius:2px;background:var(--violet);vertical-align:middle;margin-right:6px}
+
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,12,22,.92);border-radius:8px;padding:16px;box-sizing:border-box;overflow:auto;z-index:5}
+.panel{max-width:640px;width:100%;display:flex;flex-direction:column;gap:14px;margin:auto}
+.panel h1{font-family:var(--font-d);font-size:clamp(28px,5vw,44px);margin:0;letter-spacing:.02em;line-height:1;text-wrap:balance}
+.panel h1 span{color:var(--amber)}
+.panel .kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.panel p{margin:0;line-height:1.5;color:#c6d3e2}
+.panel ol.how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;color:#c6d3e2;line-height:1.45}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.phase:hover:not(:disabled){border-color:var(--amber)}
+.phase b{font-family:var(--font-d);font-size:15px}
+.phase small{color:var(--muted)}
+.phase:disabled{opacity:.45;cursor:default}
+.phase.rec{border-color:var(--amber);background:linear-gradient(180deg,rgba(255,184,28,.1),var(--panel))}
+.phase em{font-style:normal;align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#1a1300;background:var(--amber);border-radius:3px;padding:1px 6px}
+.howbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.howbox summary{cursor:pointer;font-weight:600;color:var(--fg)}
+.howbox[open] summary{margin-bottom:8px}
+.endstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.endstats div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.endstats label{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.3}
+.endstats output{font-family:var(--font-m);font-size:16px;font-weight:600}
+.endstats .hl{border-color:var(--amber)} .endstats .hl output{color:var(--amber)}
+.endbtns{display:flex;gap:8px;flex-wrap:wrap}
+.cta{color:var(--amber);font-weight:600}
+
+.rank{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.rank h3{margin:0;font-family:var(--font-d);font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rank .tabs{display:flex;gap:4px;margin-left:auto}
+.rank .tabs button{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.rank .tabs button.on{color:var(--amber);border-color:var(--amber)}
+.rkform{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.rkform input{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.rklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.rklist li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:5px 8px;border-radius:5px;background:rgba(255,255,255,.02)}
+.rklist li b{font-family:var(--font-m);color:var(--muted)}
+.rklist li:nth-child(1) b{color:var(--amber)}
+.rklist li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rklist li .nm small{color:var(--muted);margin-left:6px}
+.rklist li .sc{font-family:var(--font-m);font-weight:600;font-variant-numeric:tabular-nums}
+.rklist li.me{background:rgba(255,184,28,.12);outline:1px solid rgba(255,184,28,.5)}
+.rklist .empty{color:var(--muted);background:none;display:block}
+.rknote{font-size:12px;color:var(--muted);margin:0}
+
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:6px;padding:8px 12px;font-size:13px;max-width:92%;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:4;line-height:1.5}
+.toast .n{font-family:var(--font-m);white-space:nowrap}
+.pos{color:var(--ok)} .neg{color:var(--danger)}
+
+#tour{position:fixed;inset:0;z-index:60}
+#tour .spot{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(4,8,14,.74);outline:2px solid var(--amber);outline-offset:2px;transition:left .25s,top .25s,width .25s,height .25s;pointer-events:none}
+#tour .spot.center{left:50%;top:40%;width:0;height:0;outline:none}
+#tour .tip{position:fixed;width:min(350px,calc(100vw - 32px));background:var(--panel2);border:1px solid var(--amber);border-radius:10px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+#tour .tip b{font-family:var(--font-d);font-size:17px;color:var(--amber)}
+#tour .tip p{margin:0;line-height:1.5;color:#d6e0ec}
+#tour .tip .row{display:flex;align-items:center;gap:8px;margin-top:4px}
+#tour .tip .row span{font-family:var(--font-m);font-size:11px;color:var(--muted);margin-right:auto}
+.legend span small{display:block;font-family:var(--font-m);font-size:10px;color:var(--muted)}
+.legend span em{font-style:normal}
+@media (max-width:760px){ .phases{grid-template-columns:1fr} }
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .card{grid-template-columns:36px 1fr;padding:6px 8px;gap:8px}
+  .card canvas{width:36px;height:36px}
+  .card .pr{grid-column:1/-1;text-align:left;display:flex;flex-wrap:wrap;gap:0 10px}
+  .card .key{display:none}
+  .brand{width:100%}
+  .overlay{position:fixed;inset:0;border-radius:0;z-index:20;background:var(--bg);align-items:flex-start;padding-block:24px}
+  .toast{position:fixed;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15}
+  .endstats{grid-template-columns:1fr 1fr}
+  .forecast small{margin-left:0}
+}
+@media (max-width:520px){ .phases{grid-template-columns:1fr} .chip{min-width:64px} .rkform{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ .btn.primary.pulse{animation:none} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="brand"><b>RaaS <span>Defender</span></b><small>Pollux · web</small></div>
+    <div class="stats">
+      <div class="chip" id="cCash"><label data-i="cash"></label><output id="hCash">—</output></div>
+      <div class="chip"><label data-i="share"></label><output id="hShare">—</output><div class="share-bar"><i id="hShareBar"></i></div></div>
+      <div class="chip"><label data-i="turn"></label><output id="hTurn">—</output></div>
+      <div class="chip" id="cOpex"><label data-i="opexChip"></label><output id="hOpex">—</output></div>
+      <div class="chip"><label data-i="capexChip"></label><output id="hCapex">—</output></div>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="bNext"></button>
+      <button class="btn" id="bSpeed">1x</button>
+      <button class="btn" id="bTour" data-i="tour"></button>
+      <button class="btn" id="bPause" data-i="pause"></button>
+      <button class="btn" id="bMenu" data-i="menu"></button>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button data-lang="pt">PT</button><button data-lang="es">ES</button><button data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="forecast" id="fc" hidden>
+    <span class="ttl" id="fcTtl"></span>
+    <span class="kv"><span data-i="fcProc"></span><b id="fcProc"></b></span>
+    <span class="kv"><span data-i="fcOpex"></span><b id="fcOpex"></b></span>
+    <span class="kv need"><span data-i="fcNeed"></span><b id="fcNeed"></b></span>
+    <span class="kv"><span data-i="fcRev"></span><b id="fcRev"></b></span>
+    <span class="pill" id="fcPill"></span>
+    <small data-i="fcNote"></small>
+  </section>
+
+  <main class="stage">
+    <div class="board" id="board">
+      <canvas id="game" aria-label="Chão de fábrica"></canvas>
+      <div class="toast" id="toast" hidden></div>
+      <div class="stall" id="stall" hidden data-i="stall"></div>
+
+      <div class="overlay" id="menu">
+        <div class="panel">
+          <div class="kicker" data-i="kicker"></div>
+          <h1>RaaS <span>Defender</span></h1>
+          <p data-i="tagline"></p>
+          <details class="howbox"><summary data-i="howTitle"></summary><ol class="how"><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li><li data-i="how4"></li><li data-i="how5"></li><li data-i="how6"></li></ol></details>
+          <div class="phases">
+            <button class="phase rec" id="ph0"><em data-i="startHere"></em><b data-i="pPname"></b><small data-i="pPdesc"></small></button>
+            <button class="phase" id="ph1"><b data-i="p1name"></b><small data-i="p1desc"></small></button>
+            <button class="phase" id="ph2"><b data-i="p2name"></b><small id="ph2desc"></small></button>
+          </div>
+          <div class="rank">
+            <h3><span data-i="rank"></span><span class="tabs"><button data-rt="0" id="rt0"></button><button data-rt="1" id="rt1"></button><button data-rt="2" id="rt2"></button></span></h3>
+            <ol class="rklist" id="rkMenu"></ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="end" hidden>
+        <div class="panel">
+          <div class="kicker" id="endKicker"></div>
+          <h1 id="endTitle"></h1>
+          <p id="endMsg"></p>
+          <div class="endstats">
+            <div class="hl"><label data-i="score"></label><output id="eScore"></output></div>
+            <div><label data-i="finalCash"></label><output id="eCash"></output></div>
+            <div><label data-i="sShare"></label><output id="eShare"></output></div>
+            <div><label data-i="sDelivered"></label><output id="eDelivered"></output></div>
+            <div><label data-i="sRev"></label><output id="eRev"></output></div>
+            <div><label data-i="sProc"></label><output id="eProc"></output></div>
+            <div><label data-i="sCapex"></label><output id="eCapex"></output></div>
+            <div><label data-i="sOpex"></label><output id="eOpex"></output></div>
+            <div><label data-i="sLost"></label><output id="eLost"></output></div>
+            <div><label data-i="sScrapSaved"></label><output id="eScrapSaved"></output></div>
+            <div><label data-i="sInterest"></label><output id="eInterest"></output></div>
+            <div><label data-i="sBroken"></label><output id="eBroken"></output></div>
+          </div>
+          <div class="rank">
+            <h3><span data-i="rank"></span> · <span id="rkPhase"></span></h3>
+            <form class="rkform" id="rkForm">
+              <input id="rkName" maxlength="24" autocomplete="off">
+              <input id="rkCo" maxlength="30" autocomplete="off">
+              <button class="btn primary" id="rkSave" type="submit" data-i="rkSave"></button>
+            </form>
+            <p class="rknote" id="rkNote"></p>
+            <ol class="rklist" id="rkEnd"></ol>
+          </div>
+          <div class="endbtns">
+            <button class="btn primary" id="bNextPhase" data-i="nextPhase"></button>
+            <button class="btn" id="bRetry" data-i="retry"></button>
+            <button class="btn" id="bToMenu" data-i="menu"></button>
+          </div>
+          <p><a class="cta" href="https://pollux.com.br" target="_blank" rel="noopener" data-i="cta"></a></p>
+        </div>
+      </div>
+    </div>
+
+    <aside class="shop">
+      <div class="mode" role="group">
+        <button id="mRent"><span data-i="rentMode"></span><small data-i="rentSub"></small></button>
+        <button id="mBuy"><span data-i="buyMode"></span><small data-i="buySub"></small></button>
+      </div>
+      <h2><i style="background:#2e8bff"></i><span data-i="grpAsm"></span></h2>
+      <div class="cards" id="cardsA"></div>
+      <h2><i style="background:#ffb81c"></i><span data-i="grpLog"></span></h2>
+      <div class="cards" id="cardsL"></div>
+      <h2><i style="background:#fb923c"></i><span data-i="grpPeople"></span><em data-i="opexOnly"></em></h2>
+      <div class="cards" id="cardsP"></div>
+      <div class="info" id="info"></div>
+      <div class="legend" id="legend"></div>
+    </aside>
+  </main>
+  <div id="tour" hidden>
+    <div class="spot" id="tourSpot"></div>
+    <div class="tip" id="tourTip" role="dialog" aria-live="polite">
+      <b id="tourTitle"></b><p id="tourText"></p>
+      <div class="row"><span id="tourStep"></span><button class="btn" id="tourSkip"></button><button class="btn primary" id="tourNext"></button></div>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(()=>{
+// ================= i18n =================
+const T={
+pt:{cash:'Caixa',share:'Market share',turn:'Turno',opexChip:'OpEx / turno',capexChip:'CapEx investido',start:'Iniciar turno {n}',running:'Turno em andamento',done:'Fase concluída',pause:'Pausar',resume:'Continuar',menu:'Menu',stall:'Limite de crédito esgotado: produção parada',
+fcTitle:'Previsão · turno {n}',fcProc:'Manufatura',fcOpex:'OpEx',fcNeed:'Caixa necessário',fcRev:'Receita potencial',fcOk:'Caixa suficiente',fcTight:'Justo · usa o crédito',fcShort:'Faltam {v}',fcNote:'Estimativa conservadora: parte da receita volta durante o turno.',
+kicker:'Robot as a Service · Pollux',tagline:'Monte sua fábrica para atender a demanda do mercado. Cada produto consome caixa para ser manufaturado e rende o dobro quando chega à expedição.',
+how1:'Na linha de montagem, instale Cobots, Robôs industriais, Paletização e Visão ao lado da esteira.',
+how2:'Manufaturar consome caixa. O produto entregue na expedição devolve o dobro do custo, e o caixa que sobra no fim do turno rende 20%. A previsão acima do chão de fábrica mostra quanto o próximo turno vai pedir.',
+how3:'Na intralogística, AMRs e empilhadeiras levam os produtos do buffer ao destino. Produto parado demais é pedido perdido.',
+how4:'Comprar exige CapEx alto. Alugar (RaaS) cobra por turno e deixa caixa livre para produzir e escalar.',
+how5:'5% dos produtos saem com defeito: a Visão retira da linha. Cada estação de Visão enche a barra de qualidade, de +5% até +20% de valor.',
+how6:'Pessoas custam só OpEx, rendem menos, consomem qualidade e quebram produtos. Dá para movê-las entre montagem e intralogística, ou capacitá-las para a Control Tower (1 vaga a cada 2 equipamentos).',
+p1name:'Fase 1 · Linha em S',p1desc:'1 linha de montagem + intralogística · 6 turnos',p2name:'Fase 2 · Planta completa',p2desc:'2 linhas + 2 trechos logísticos · 8 turnos',locked:'Vença a fase 1 para liberar',
+rentMode:'Alugar',rentSub:'RaaS · por turno',buyMode:'Comprar',buySub:'CapEx · à vista',buy:'compra',rent:'aluguel',perTurn:'/turno',salary:'salário',
+grpAsm:'Linha de montagem',grpLog:'Intralogística',grpPeople:'Pessoas',opexOnly:'só OpEx',
+cobot:'Cobot',cobotD:'Braço colaborativo. Manufatura um produto por vez, na frente da fila.',
+ind:'Robô industrial',indD:'Alta capacidade e alcance longo. Termina primeiro os produtos já em andamento.',
+pal:'Central de paletização',palD:'Processa vários produtos ao mesmo tempo numa área.',
+vis:'Visão (poka-yoke)',visD:'Tira os defeituosos da linha sem gastar caixa. Na primeira inspeção o produto ganha +5% de valor, e a barra enche enquanto ele passa pelas estações, até +20%. Duas estações enchem bem mais que uma.',
+amr:'AMR',amrD:'Robô móvel autônomo. Leva 1 produto por viagem, rápido.',
+fork:'Empilhadeira autônoma',forkD:'Leva um palete com até 4 produtos por viagem. Mais lenta, mais volume.',
+op:'Operador(a)',opD:'Contratação só por OpEx. Na montagem, manufatura mais devagar que um robô, consome a qualidade do poka-yoke e pode quebrar produtos. Na intralogística, dirige uma empilhadeira convencional, com risco de quebra. Pode ser movido entre as áreas.',
+opAsm:'Operador(a) de montagem',opDrv:'Operador(a) de empilhadeira',
+zoneAsm:'Instale na linha de montagem, ao lado da esteira.',zoneLog:'Instale na área de intralogística. Busca no buffer e leva até o destino.',zoneAny:'Coloque na linha de montagem ou na intralogística.',
+hint:'Escolha Alugar ou Comprar, selecione um equipamento e toque numa área livre da zona certa. Automação só é instalada entre turnos; pessoas podem ser contratadas a qualquer momento. Toque num equipamento, pessoa ou na Control Tower para ver opções.',lockedRound:'Durante o turno só dá para contratar pessoas. Instale automação entre os turnos.',betweenTurns:'entre turnos',
+owned:'Próprio · comprado',rented:'RaaS · alugado',staff:'Equipe · salário',power:'Manufatura',range:'Alcance',capacity:'Capacidade',speed:'Velocidade',items:'produtos',inspect:'Primeira inspeção',fill:'Enchimento',upTo:'até',breakChance:'Chance de quebra',qualityLoss:'Consome qualidade',perHit:'por ciclo',
+sell:'Vender · +{v}',giveBack:'Devolver · encerra o aluguel',fire:'Demitir · paga {v}',train:'Capacitar p/ Control Tower · {v}',noSlot:'Sem vaga na Control Tower: 1 vaga a cada 2 equipamentos instalados.',
+ct:'Control Tower',ctD:'Pessoas capacitadas monitoram a operação em tempo real. Cada pessoa ativa: +5% no valor dos produtos, −1 p.p. de defeitos e −1,5 p.p. de quebras.',ctSeats:'Vagas ocupadas',ctActive:'Pessoas ativas',ctValue:'Valor dos produtos',ctDefect:'Chance de defeito',ctBreak:'Chance de quebra',ctEmpty:'Selecione um(a) operador(a) instalado(a) e capacite para ocupar uma vaga.',ctFire:'Demitir 1 · paga {v}',ctOver:'Há mais pessoas que vagas: só {n} contam.',ctLabel:'CONTROL TOWER',
+std:'Peça padrão',small:'Peça compacta',big:'Peça grande',boss:'Pedido especial',defectNote:'5% dos produtos saem com defeito. Sem Visão, eles consomem caixa e não geram receita.',qualityNote:'Barra roxa: qualidade, até +20% de valor.',
+zoneA:'LINHA DE MONTAGEM',zoneL:'INTRALOGÍSTICA',buffer:'BUFFER',dock:'EXPEDIÇÃO',infeed:'ENTRADA',demand:'DEMANDA',
+noCash:'Caixa insuficiente',wrongZone:'Esse equipamento vai em outra zona',busy:'Área indisponível',bossWarn:'Pedido especial chegando!',opexCharged:'OpEx do turno (RaaS + salários): {v}',
+turnDone:'Turno {n}',rev:'Receita',proc:'Manufatura',opexW:'OpEx',net:'Resultado',
+scrap:'Refugo',scrapSaved:'Defeito retirado',late:'Atraso',unfinished:'Incompleto',broken:'Quebra',trained:'Capacitado(a)',
+winK:'Fase concluída',winT:'Fábrica escalada!',winM:'Você manteve caixa para produzir, atendeu a demanda e escalou a automação. Alugar libera capital de giro; comprar faz sentido quando sobra caixa.',
+loseK:'Fim de jogo',loseT:'A concorrência levou o mercado',loseM:'Comprar tudo à vista trava o caixa, e sem caixa a linha para. Alugue para escalar cedo e não esqueça da intralogística.',
+score:'Pontuação',finalCash:'Caixa final',sShare:'Market share',sDelivered:'Produtos entregues',sLost:'Pedidos perdidos',sRev:'Receita',sProc:'Custo de manufatura',sCapex:'CapEx (compras)',sOpex:'OpEx (RaaS + equipe)',sScrapSaved:'Defeitos retirados',sScrap:'Refugos entregues',sBroken:'Quebras',
+rkPos:'Salvo! Você ficou em {r}º de {n} jogadores nesta fase.',rkPublic:'Nome e empresa aparecem no ranking público.',rkBad:'Esse nome não pode ser usado no ranking. Escolha outro.',rkSaving:'Salvando…',rank:'Ranking',rkPhase:'Fase {n}',rkName:'Seu nome',rkCo:'Empresa (opcional)',rkSave:'Salvar',rkSaved:'Salvo no ranking!',rkLocal:'Não foi possível salvar no ranking online agora. Sua pontuação ficou salva neste dispositivo.',rkEmpty:'Ninguém no ranking ainda. Seja o primeiro!',rkFormula:'Pontuação = resultado (caixa final + 50% dos equipamentos próprios − caixa inicial) × market share.',rkDevice:'este dispositivo',
+tour:'Tour',tourNext:'Próximo',tourSkip:'Pular',tourDone:'Começar',pPname:'Piloto · Primeiros passos',pPdesc:'Tour guiado + 3 turnos · 2–3 min',pilotWinT:'Piloto concluído!',pilotWinM:'Sua primeira célula RaaS está rodando. Agora encare a Fase 1: 6 turnos e mais demanda.',move:'Mover para outro posto',moveHint:'Toque num espaço livre na linha de montagem ou na intralogística para mover esta pessoa.',moved:'Pessoa movida',intW:'Rendimento',interestT:'Caixa rendeu 20%',sInterest:'Rendimento do caixa',rkPilot:'Piloto',costSell:'{c} → {v}',howTitle:'Como jogar',startHere:'Comece aqui',costNote:'Custo de manufatura → valor de venda.',tour_:[["Bem-vindo ao Piloto", "Em 3 turnos rápidos você monta sua primeira célula robotizada no modelo RaaS. Veja as áreas principais antes de começar."], ["Caixa", "Seu dinheiro disponível. Manufaturar consome caixa e cada produto entregue devolve o dobro. O caixa que sobra no fim de cada turno rende 20%."], ["OpEx provisionado", "Quanto você já se comprometeu a pagar por turno: aluguéis RaaS e salários. É cobrado no início de cada turno."], ["Custo de manufatura", "A previsão mostra quanto o próximo turno vai consumir para manufaturar os produtos, o OpEx e se o seu caixa dá conta."], ["Alugar ou comprar", "Alugar (RaaS) cobra por turno e cabe no caixa. Comprar (CapEx) paga tudo à vista e tira o dinheiro que renderia 20% por turno."], ["Linha de montagem", "Os produtos chegam pela esteira. Instale robôs ao lado dela para manufaturar cada produto antes do fim da linha."], ["Equipamentos de montagem", "Toque num equipamento e depois num espaço livre ao lado da esteira. Automação só é instalada entre turnos. Para começar, 2 Cobots resolvem."], ["Intralogística", "Produtos prontos esperam no buffer. AMRs e empilhadeiras seguem a rota marcada até a expedição. Comece com 1 AMR."], ["Pessoas", "Operadores podem ser contratados a qualquer momento, inclusive durante o turno. Custam só salário, rendem menos e podem quebrar produtos. Dá para movê-los entre montagem e intralogística ou capacitá-los para a Control Tower."], ["Tudo pronto", "Monte sua célula e inicie o turno 1. Use 2x ou 4x para acelerar o jogo."]],nextPhase:'Próxima fase',retry:'Jogar de novo',cta:'Conheça o RaaS da Pollux →',sym:'R$ ',dec:','},
+es:{cash:'Caja',share:'Cuota de mercado',turn:'Turno',opexChip:'OpEx / turno',capexChip:'CapEx invertido',start:'Iniciar turno {n}',running:'Turno en curso',done:'Fase completada',pause:'Pausar',resume:'Continuar',menu:'Menú',stall:'Límite de crédito agotado: producción detenida',
+fcTitle:'Previsión · turno {n}',fcProc:'Fabricación',fcOpex:'OpEx',fcNeed:'Caja necesaria',fcRev:'Ingreso potencial',fcOk:'Caja suficiente',fcTight:'Justo · usa el crédito',fcShort:'Faltan {v}',fcNote:'Estimación conservadora: parte del ingreso vuelve durante el turno.',
+kicker:'Robot as a Service · Pollux',tagline:'Arma tu fábrica para atender la demanda del mercado. Cada producto consume caja para fabricarse y rinde el doble al llegar a expedición.',
+how1:'En la línea de montaje, instala Cobots, Robots industriales, Paletizado y Visión junto a la cinta.',
+how2:'Fabricar consume caja. El producto entregado en expedición devuelve el doble del costo, y la caja que sobra al final del turno rinde 20%. La previsión sobre la planta muestra cuánto pedirá el próximo turno.',
+how3:'En intralogística, AMRs y montacargas llevan los productos del buffer al destino. Producto detenido demasiado tiempo es pedido perdido.',
+how4:'Comprar exige un CapEx alto. Alquilar (RaaS) cobra por turno y deja caja libre para producir y escalar.',
+how5:'El 5% de los productos sale con defecto: la Visión lo retira. Cada estación de Visión llena la barra de calidad, de +5% hasta +20% de valor.',
+how6:'Las personas cuestan solo OpEx, rinden menos, consumen calidad y rompen productos. Puedes moverlas entre montaje e intralogística, o capacitarlas para la Control Tower (1 vacante cada 2 equipos).',
+p1name:'Fase 1 · Línea en S',p1desc:'1 línea de montaje + intralogística · 6 turnos',p2name:'Fase 2 · Planta completa',p2desc:'2 líneas + 2 tramos logísticos · 8 turnos',locked:'Gana la fase 1 para desbloquear',
+rentMode:'Alquilar',rentSub:'RaaS · por turno',buyMode:'Comprar',buySub:'CapEx · al contado',buy:'compra',rent:'alquiler',perTurn:'/turno',salary:'salario',
+grpAsm:'Línea de montaje',grpLog:'Intralogística',grpPeople:'Personas',opexOnly:'solo OpEx',
+cobot:'Cobot',cobotD:'Brazo colaborativo. Fabrica un producto a la vez, el primero de la fila.',
+ind:'Robot industrial',indD:'Alta capacidad y largo alcance. Termina primero los productos ya iniciados.',
+pal:'Central de paletizado',palD:'Procesa varios productos al mismo tiempo en un área.',
+vis:'Visión (poka-yoke)',visD:'Retira los defectuosos sin gastar caja. En la primera inspección el producto gana +5% de valor, y la barra se llena mientras pasa por las estaciones, hasta +20%. Dos estaciones llenan mucho más que una.',
+amr:'AMR',amrD:'Robot móvil autónomo. Lleva 1 producto por viaje, rápido.',
+fork:'Montacargas autónomo',forkD:'Lleva un palé con hasta 4 productos por viaje. Más lento, más volumen.',
+op:'Operador(a)',opD:'Contratación solo por OpEx. En montaje, fabrica más lento que un robot, consume la calidad del poka-yoke y puede romper productos. En intralogística, conduce un montacargas convencional, con riesgo de rotura.',
+opAsm:'Operador(a) de montaje',opDrv:'Operador(a) de montacargas',
+zoneAsm:'Instálalo en la línea de montaje, junto a la cinta.',zoneLog:'Instálalo en el área de intralogística. Recoge en el buffer y lleva al destino.',zoneAny:'Colócalo en la línea de montaje o en intralogística.',
+hint:'Elige Alquilar o Comprar, selecciona un equipo y toca un área libre de la zona correcta. La automatización solo se instala entre turnos; las personas se contratan en cualquier momento. Toca un equipo, una persona o la Control Tower para ver opciones.',lockedRound:'Durante el turno solo puedes contratar personas. Instala automatización entre turnos.',betweenTurns:'entre turnos',
+owned:'Propio · comprado',rented:'RaaS · alquilado',staff:'Equipo · salario',power:'Fabricación',range:'Alcance',capacity:'Capacidad',speed:'Velocidad',items:'productos',inspect:'Primera inspección',fill:'Llenado',upTo:'hasta',breakChance:'Probabilidad de rotura',qualityLoss:'Consume calidad',perHit:'por ciclo',
+sell:'Vender · +{v}',giveBack:'Devolver · termina el alquiler',fire:'Despedir · paga {v}',train:'Capacitar p/ Control Tower · {v}',noSlot:'Sin vacante en la Control Tower: 1 vacante cada 2 equipos instalados.',
+ct:'Control Tower',ctD:'Personas capacitadas monitorean la operación en tiempo real. Cada persona activa: +5% en el valor de los productos, −1 p.p. de defectos y −1,5 p.p. de roturas.',ctSeats:'Vacantes ocupadas',ctActive:'Personas activas',ctValue:'Valor de los productos',ctDefect:'Probabilidad de defecto',ctBreak:'Probabilidad de rotura',ctEmpty:'Selecciona un(a) operador(a) instalado(a) y capacítalo para ocupar una vacante.',ctFire:'Despedir 1 · paga {v}',ctOver:'Hay más personas que vacantes: solo cuentan {n}.',ctLabel:'CONTROL TOWER',
+std:'Pieza estándar',small:'Pieza compacta',big:'Pieza grande',boss:'Pedido especial',defectNote:'El 5% de los productos sale con defecto. Sin Visión, consumen caja y no generan ingresos.',qualityNote:'Barra violeta: calidad, hasta +20% de valor.',
+zoneA:'LÍNEA DE MONTAJE',zoneL:'INTRALOGÍSTICA',buffer:'BUFFER',dock:'EXPEDICIÓN',infeed:'ENTRADA',demand:'DEMANDA',
+noCash:'Caja insuficiente',wrongZone:'Este equipo va en otra zona',busy:'Área no disponible',bossWarn:'¡Llega un pedido especial!',opexCharged:'OpEx del turno (RaaS + salarios): {v}',
+turnDone:'Turno {n}',rev:'Ingresos',proc:'Fabricación',opexW:'OpEx',net:'Resultado',
+scrap:'Rechazo',scrapSaved:'Defecto retirado',late:'Retraso',unfinished:'Incompleto',broken:'Rotura',trained:'Capacitado(a)',
+winK:'Fase completada',winT:'¡Fábrica escalada!',winM:'Mantuviste caja para producir, atendiste la demanda y escalaste la automatización. Alquilar libera capital de trabajo; comprar tiene sentido cuando sobra caja.',
+loseK:'Fin del juego',loseT:'La competencia se llevó el mercado',loseM:'Comprar todo al contado traba la caja, y sin caja la línea se detiene. Alquila para escalar temprano y no olvides la intralogística.',
+score:'Puntuación',finalCash:'Caja final',sShare:'Cuota de mercado',sDelivered:'Productos entregados',sLost:'Pedidos perdidos',sRev:'Ingresos',sProc:'Costo de fabricación',sCapex:'CapEx (compras)',sOpex:'OpEx (RaaS + equipo)',sScrapSaved:'Defectos retirados',sScrap:'Rechazos entregados',sBroken:'Roturas',
+rkPos:'¡Guardado! Quedaste en el puesto {r} de {n} jugadores en esta fase.',rkPublic:'Nombre y empresa aparecen en el ranking público.',rkBad:'Ese nombre no se puede usar en el ranking. Elige otro.',rkSaving:'Guardando…',rank:'Ranking',rkPhase:'Fase {n}',rkName:'Tu nombre',rkCo:'Empresa (opcional)',rkSave:'Guardar',rkSaved:'¡Guardado en el ranking!',rkLocal:'No fue posible guardar en el ranking en línea ahora. Tu puntuación quedó guardada en este dispositivo.',rkEmpty:'Nadie en el ranking todavía. ¡Sé el primero!',rkFormula:'Puntuación = resultado (caja final + 50% de los equipos propios − caja inicial) × cuota de mercado.',rkDevice:'este dispositivo',
+tour:'Tour',tourNext:'Siguiente',tourSkip:'Saltar',tourDone:'Empezar',pPname:'Piloto · Primeros pasos',pPdesc:'Tour guiado + 3 turnos · 2–3 min',pilotWinT:'¡Piloto completado!',pilotWinM:'Tu primera celda RaaS está funcionando. Ahora enfrenta la Fase 1: 6 turnos y más demanda.',move:'Mover a otro puesto',moveHint:'Toca un espacio libre en la línea de montaje o en intralogística para mover a esta persona.',moved:'Persona movida',intW:'Rendimiento',interestT:'La caja rindió 20%',sInterest:'Rendimiento de la caja',rkPilot:'Piloto',costSell:'{c} → {v}',howTitle:'Cómo jugar',startHere:'Empieza aquí',costNote:'Costo de fabricación → valor de venta.',tour_:[["Bienvenido al Piloto", "En 3 turnos rápidos armas tu primera celda robotizada en el modelo RaaS. Mira las áreas principales antes de empezar."], ["Caja", "Tu dinero disponible. Fabricar consume caja y cada producto entregado devuelve el doble. La caja que sobra al final de cada turno rinde 20%."], ["OpEx provisionado", "Lo que ya te comprometiste a pagar por turno: alquileres RaaS y salarios. Se cobra al inicio de cada turno."], ["Costo de fabricación", "La previsión muestra cuánto va a consumir el próximo turno para fabricar los productos, el OpEx y si tu caja alcanza."], ["Alquilar o comprar", "Alquilar (RaaS) cobra por turno y cabe en la caja. Comprar (CapEx) paga todo al contado y quita el dinero que rendiría 20% por turno."], ["Línea de montaje", "Los productos llegan por la cinta. Instala robots junto a ella para fabricar cada producto antes del final de la línea."], ["Equipos de montaje", "Toca un equipo y luego un espacio libre junto a la cinta. La automatización solo se instala entre turnos. Para empezar, 2 Cobots alcanzan."], ["Intralogística", "Los productos listos esperan en el buffer. AMRs y montacargas siguen la ruta marcada hasta expedición. Empieza con 1 AMR."], ["Personas", "Los operadores se pueden contratar en cualquier momento, incluso durante el turno. Cuestan solo salario, rinden menos y pueden romper productos. Puedes moverlos entre montaje e intralogística o capacitarlos para la Control Tower."], ["Todo listo", "Arma tu celda e inicia el turno 1. Usa 2x o 4x para acelerar el juego."]],nextPhase:'Siguiente fase',retry:'Jugar de nuevo',cta:'Conoce el RaaS de Pollux →',sym:'$ ',dec:','},
+en:{cash:'Cash',share:'Market share',turn:'Shift',opexChip:'OpEx / shift',capexChip:'CapEx invested',start:'Start shift {n}',running:'Shift running',done:'Stage complete',pause:'Pause',resume:'Resume',menu:'Menu',stall:'Credit limit reached: production stopped',
+fcTitle:'Forecast · shift {n}',fcProc:'Manufacturing',fcOpex:'OpEx',fcNeed:'Cash needed',fcRev:'Potential revenue',fcOk:'Enough cash',fcTight:'Tight · uses credit',fcShort:'Short by {v}',fcNote:'Conservative estimate: part of the revenue comes back during the shift.',
+kicker:'Robot as a Service · Pollux',tagline:'Build your factory to meet market demand. Every product consumes cash to be manufactured and returns double when it reaches shipping.',
+how1:'On the assembly line, place Cobots, Industrial robots, Palletizing and Vision next to the conveyor.',
+how2:'Manufacturing consumes cash. A product delivered to shipping returns twice its cost, and cash left at the end of a shift earns 20%. The forecast above the floor shows how much the next shift will need.',
+how3:'In intralogistics, AMRs and forklifts carry products from the buffer to their destination. Products left waiting too long are lost orders.',
+how4:'Buying takes heavy CapEx. Renting (RaaS) charges per shift and keeps cash free to produce and scale.',
+how5:'5% of products come out defective: Vision pulls them off the line. Each Vision station fills the quality bar, from +5% up to +20% value.',
+how6:'People cost only OpEx, produce less, eat into quality and break products. You can move them between assembly and intralogistics, or train them for the Control Tower (1 seat per 2 machines).',
+p1name:'Stage 1 · S-shaped line',p1desc:'1 assembly line + intralogistics · 6 shifts',p2name:'Stage 2 · Full plant',p2desc:'2 lines + 2 logistics legs · 8 shifts',locked:'Win stage 1 to unlock',
+rentMode:'Rent',rentSub:'RaaS · per shift',buyMode:'Buy',buySub:'CapEx · upfront',buy:'buy',rent:'rent',perTurn:'/shift',salary:'salary',
+grpAsm:'Assembly line',grpLog:'Intralogistics',grpPeople:'People',opexOnly:'OpEx only',
+cobot:'Cobot',cobotD:'Collaborative arm. Manufactures one product at a time, front of the queue first.',
+ind:'Industrial robot',indD:'High capacity and long reach. Finishes products already in progress first.',
+pal:'Palletizing cell',palD:'Processes several products at once within an area.',
+vis:'Vision (poka-yoke)',visD:'Pulls defective products without spending cash. On first inspection a product gains +5% value, and the bar keeps filling while it passes stations, up to +20%. Two stations fill far more than one.',
+amr:'AMR',amrD:'Autonomous mobile robot. Carries 1 product per trip, fast.',
+fork:'Autonomous forklift',forkD:'Carries a pallet with up to 4 products per trip. Slower, more volume.',
+op:'Operator',opD:'Hired on OpEx only. On assembly, manufactures slower than a robot, eats into poka-yoke quality and may break products. In intralogistics, drives a conventional forklift, with breakage risk.',
+opAsm:'Assembly operator',opDrv:'Forklift operator',
+zoneAsm:'Place it on the assembly line, next to the conveyor.',zoneLog:'Place it in the intralogistics area. It picks at the buffer and delivers to the destination.',zoneAny:'Place on the assembly line or in intralogistics.',
+hint:'Choose Rent or Buy, select a piece of equipment and tap a free spot in the right zone. Automation is installed only between shifts; people can be hired at any time. Tap equipment, a person or the Control Tower for options.',lockedRound:'During a shift you can only hire people. Install automation between shifts.',betweenTurns:'between shifts',
+owned:'Owned · bought',rented:'RaaS · rented',staff:'Staff · salary',power:'Manufacturing',range:'Range',capacity:'Capacity',speed:'Speed',items:'products',inspect:'First inspection',fill:'Fill rate',upTo:'up to',breakChance:'Breakage chance',qualityLoss:'Quality loss',perHit:'per cycle',
+sell:'Sell · +{v}',giveBack:'Return · ends the rental',fire:'Dismiss · pays {v}',train:'Train for Control Tower · {v}',noSlot:'No Control Tower seat: 1 seat per 2 installed machines.',
+ct:'Control Tower',ctD:'Trained people monitor the operation in real time. Each active person: +5% product value, −1 p.p. defects and −1.5 p.p. breakage.',ctSeats:'Seats taken',ctActive:'Active people',ctValue:'Product value',ctDefect:'Defect chance',ctBreak:'Breakage chance',ctEmpty:'Select an installed operator and train them to take a seat.',ctFire:'Dismiss 1 · pays {v}',ctOver:'More people than seats: only {n} count.',ctLabel:'CONTROL TOWER',
+std:'Standard part',small:'Compact part',big:'Large part',boss:'Special order',defectNote:'5% of products come out defective. Without Vision they consume cash and bring no revenue.',qualityNote:'Violet bar: quality, up to +20% value.',
+zoneA:'ASSEMBLY LINE',zoneL:'INTRALOGISTICS',buffer:'BUFFER',dock:'SHIPPING',infeed:'INFEED',demand:'DEMAND',
+noCash:'Not enough cash',wrongZone:'This equipment goes in another zone',busy:'Spot unavailable',bossWarn:'Special order incoming!',opexCharged:'Shift OpEx (RaaS + salaries): {v}',
+turnDone:'Shift {n}',rev:'Revenue',proc:'Manufacturing',opexW:'OpEx',net:'Result',
+scrap:'Scrap',scrapSaved:'Defect removed',late:'Late',unfinished:'Unfinished',broken:'Broken',trained:'Trained',
+winK:'Stage complete',winT:'Factory scaled!',winM:'You kept cash to produce, met demand and scaled automation. Renting frees working capital; buying makes sense once cash is spare.',
+loseK:'Game over',loseT:'The competition took the market',loseM:'Buying everything upfront locks your cash, and without cash the line stops. Rent to scale early and do not forget intralogistics.',
+score:'Score',finalCash:'Final cash',sShare:'Market share',sDelivered:'Products delivered',sLost:'Orders lost',sRev:'Revenue',sProc:'Manufacturing cost',sCapex:'CapEx (purchases)',sOpex:'OpEx (RaaS + staff)',sScrapSaved:'Defects removed',sScrap:'Scrap delivered',sBroken:'Breakages',
+rkPos:'Saved! You placed #{r} of {n} players on this stage.',rkPublic:'Name and company appear on the public leaderboard.',rkBad:'That name cannot be used on the leaderboard. Please choose another.',rkSaving:'Saving…',rank:'Leaderboard',rkPhase:'Stage {n}',rkName:'Your name',rkCo:'Company (optional)',rkSave:'Save',rkSaved:'Saved to the leaderboard!',rkLocal:'Could not save to the online leaderboard right now. Your score was saved on this device.',rkEmpty:'No one on the board yet. Be the first!',rkFormula:'Score = result (final cash + 50% of owned equipment − starting cash) × market share.',rkDevice:'this device',
+tour:'Tour',tourNext:'Next',tourSkip:'Skip',tourDone:'Start',pPname:'Pilot · First steps',pPdesc:'Guided tour + 3 shifts · 2–3 min',pilotWinT:'Pilot complete!',pilotWinM:'Your first RaaS cell is running. Now take on Stage 1: 6 shifts and more demand.',move:'Move to another post',moveHint:'Tap a free spot on the assembly line or in intralogistics to move this person.',moved:'Person moved',intW:'Yield',interestT:'Cash earned 20%',sInterest:'Cash yield',rkPilot:'Pilot',costSell:'{c} → {v}',howTitle:'How to play',startHere:'Start here',costNote:'Manufacturing cost → sale value.',tour_:[["Welcome to the Pilot", "In 3 quick shifts you build your first robotic cell on the RaaS model. Take a look at the main areas before you start."], ["Cash", "Your available money. Manufacturing consumes cash and each delivered product returns double. Cash left at the end of each shift earns 20%."], ["Committed OpEx", "What you have committed to pay per shift: RaaS rentals and salaries. It is charged at the start of each shift."], ["Manufacturing cost", "The forecast shows how much the next shift will consume to manufacture its products, the OpEx, and whether your cash covers it."], ["Rent or buy", "Renting (RaaS) charges per shift and fits your cash. Buying (CapEx) pays everything upfront and takes away money that would earn 20% per shift."], ["Assembly line", "Products arrive on the conveyor. Place robots next to it to manufacture each product before the end of the line."], ["Assembly equipment", "Tap a piece of equipment, then a free spot next to the conveyor. Automation is installed only between shifts. To start, 2 Cobots are enough."], ["Intralogistics", "Finished products wait at the buffer. AMRs and forklifts follow the marked route to shipping. Start with 1 AMR."], ["People", "Operators can be hired at any time, even during a shift. They cost only salary, produce less and may break products. You can move them between assembly and intralogistics or train them for the Control Tower."], ["All set", "Build your cell and start shift 1. Use 2x or 4x to speed up the game."]],nextPhase:'Next stage',retry:'Play again',cta:'Discover Pollux RaaS →',sym:'$ ',dec:'.'}
+};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('rd_lang')||(navigator.language||'pt').slice(0,2).toLowerCase(); if(!T[lang]) lang='pt';
+const t=(k,v)=>{let s=T[lang][k]??T.pt[k]??k; if(v) for(const x in v) s=s.replace('{'+x+'}',v[x]); return s;};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function money(v){ const a=Math.abs(v); let s;
+  if(a>=1000){ const m=a/1000; s=(Math.abs(m-Math.round(m))<.05?Math.round(m).toString():m.toFixed(1).replace('.',t('dec')))+'M'; }
+  else s=Math.round(a)+'k';
+  return (v<-.5?'−':'')+t('sym')+s; }
+const pct=v=>(Math.round(v*10)/10).toString().replace('.',t('dec'))+'%';
+
+// ================= Data =================
+const R={
+ cobot:{zone:'asm',color:'#2e8bff',buy:500,rent:100,dmg:9,rate:1.5,range:2.2},
+ ind:{zone:'asm',color:'#ff8a3d',buy:800,rent:160,dmg:40,rate:.6,range:3.2},
+ pal:{zone:'asm',color:'#22d3ee',buy:2000,rent:400,dmg:40,rate:.5,range:2.6,splash:1.25},
+ vis:{zone:'asm',color:'#a78bfa',buy:100,rent:20,range:1.8,vision:true},
+ amr:{zone:'log',color:'#34d399',buy:500,rent:100,cap:1,speed:2.8,load:.35},
+ fork:{zone:'log',color:'#f5c518',buy:800,rent:160,cap:4,speed:1.8,load:.8},
+ op:{zone:'any',color:'#fb923c',salary:60,sever:60,train:40,people:true},
+};
+const OPA={zone:'asm',color:'#fb923c',dmg:5,rate:1.2,range:1.5,qLoss:.8};
+const OPD={zone:'log',color:'#fb923c',cap:3,speed:1.3,load:1.1};
+const ORDER=['cobot','ind','pal','vis','amr','fork','op'];
+const PR={std:{V:80,speed:1.1,iv:1.5,loss:2},small:{V:40,speed:1.6,iv:.9,loss:2},big:{V:240,speed:.7,iv:2.2,loss:5},boss:{V:1600,speed:.5,iv:6,loss:20}};
+const DEFECT=.05, Q_FIRST=5, Q_RATE=1.8, Q_MAX=20, BREAK_OP=.06, BREAK_DRV=.04, CT_VALUE=.05, CT_DEFECT=.01, CT_BREAK=.015;
+const INTEREST=.2;
+const LAY1={cols:16,rows:10,
+  asm:[{path:[[-1,1],[14,1],[14,3],[1,3],[1,5],[9,5]],log:0}],
+  log:[{buf:[10,5,2,1],pick:[11,6.4],lane:[[11,6.4],[13.5,6.4],[13.5,7.5],[14.5,7.5]],next:null}],
+  zones:[{k:'log',i:0,r:[12,5,4,1]},{k:'log',i:0,r:[0,6,16,4]},{k:'asm',i:0,r:[0,0,16,6]}],
+  labels:[{k:'asm',i:0,x:.15,y:.08},{k:'log',i:0,x:.15,y:6.12}],
+  ct:[0,8,2,2],dock:[15,6,1,3],racks:[[3,9,7,1]],infeed:[]};
+const LAY2={cols:16,rows:13,
+  asm:[{path:[[-1,1],[14,1],[14,3],[8,3]],log:0},{path:[[12,6],[1,6],[1,8],[9,8]],log:1}],
+  log:[{buf:[6,3,2,1],pick:[7,4.4],lane:[[7,4.4],[12.5,4.4],[12.5,5.15]],next:1},{buf:[10,8,2,1],pick:[12.4,8.5],lane:[[12.4,8.5],[13.5,8.5],[13.5,11],[14.5,11]],next:null}],
+  zones:[{k:'log',i:0,r:[0,4,16,2]},{k:'log',i:1,r:[12,8,4,2]},{k:'log',i:1,r:[0,10,16,3]},{k:'asm',i:0,r:[0,0,16,4]},{k:'asm',i:1,r:[0,6,16,4]}],
+  labels:[{k:'asm',i:0,x:.15,y:.08},{k:'log',i:0,x:3.2,y:4.12},{k:'asm',i:1,x:.15,y:9.62},{k:'log',i:1,x:2.2,y:10.12}],
+  ct:[0,11,2,2],dock:[15,10,1,3],racks:[[3,12,8,1],[0,5,3,1]],infeed:[[12,5]]};
+const PH=[
+ {...LAY1,cash:1000,timeout:15,credit:400,vmul:1,smul:1.4,pilot:true,
+  waves:[[['std',6,1.6]],[['std',8,1.3],['small',4,.9]],[['std',8,1.2],['big',2],['small',4,.8]]]},
+ {...LAY1,cash:1500,timeout:15,credit:600,vmul:1,smul:1,
+  waves:[[['std',8,1.6]],[['std',10,1.4],['small',5,.9]],[['std',8,1.3],['big',3],['small',5]],[['small',12,.8],['std',8,1.2],['big',3]],[['big',6,2],['std',10,1.1],['small',6]],[['std',10,1.1],['big',5],['boss',1],['small',8,.8]]]},
+ {...LAY2,cash:2600,timeout:15,credit:1000,vmul:1.5,smul:1,
+  waves:[[['std',10,1.5]],[['std',10,1.3],['small',6,.9]],[['big',4],['std',10,1.2]],[['small',16,.75],['std',6]],[['big',6,2],['std',10,1.1],['boss',1]],[['std',14,1],['small',8,.8],['big',5]],[['big',10,1.8],['small',10,.8]],[['std',12,1],['big',6],['boss',2,5]]]},
+];
+
+// ================= Sprites (ink line-art) =================
+const INK='#0a1320';
+const LW=s=>Math.max(1,s*.028);
+function shadow(g,x,y,rx,ry){g.fillStyle='rgba(0,0,0,.38)';g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();}
+function shape(g,fill,lw){ if(fill){g.fillStyle=fill;g.fill();} g.strokeStyle=INK; g.lineWidth=lw; g.stroke(); }
+function rrp(g,x,y,w,h,r){ r=Math.max(0,Math.min(r,w/2,h/2)); g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function box(g,x,y,w,h,fill,lw,r=0){ rrp(g,x,y,w,h,r); shape(g,fill,lw); }
+function circ(g,x,y,r,fill,lw){ g.beginPath(); g.arc(x,y,r,0,Math.PI*2); shape(g,fill,lw); }
+function poly(g,pts,fill,lw){ g.beginPath(); g.moveTo(pts[0],pts[1]); for(let i=2;i<pts.length;i+=2) g.lineTo(pts[i],pts[i+1]); g.closePath(); shape(g,fill,lw); }
+function limb(g,x1,y1,x2,y2,w,fill,lw){
+  g.lineCap='round'; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2);
+  g.strokeStyle=INK; g.lineWidth=w+lw*2; g.stroke(); g.strokeStyle=fill; g.lineWidth=w; g.stroke();
+  const dx=x2-x1, dy=y2-y1, d=Math.hypot(dx,dy)||1, nx=dy/d*w*.24, ny=-dx/d*w*.24;
+  g.beginPath(); g.moveTo(x1+nx+dx*.12,y1+ny+dy*.12); g.lineTo(x2+nx-dx*.12,y2+ny-dy*.12);
+  g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=Math.max(1,w*.15); g.stroke(); }
+function joint(g,x,y,r,fill,cap,lw){ circ(g,x,y,r,fill,lw); if(cap) circ(g,x,y,r*.55,cap,Math.max(1,lw*.7)); }
+
+function drawCobot(g,x,y,s,t,work){
+  const lw=LW(s), bx=x-.1*s, W='#eef2f6', B='#2e8bff';
+  shadow(g,x,y+.36*s,.3*s,.08*s);
+  box(g,bx-.19*s,y+.27*s,.38*s,.09*s,'#6b7888',lw,.02*s);
+  box(g,bx-.11*s,y+.07*s,.22*s,.21*s,'#dfe6ee',lw);
+  g.fillStyle=B; g.fillRect(bx-.11*s+lw/2,y+.16*s,.22*s-lw,.035*s);
+  g.beginPath(); g.ellipse(bx,y+.07*s,.11*s,.035*s,0,0,Math.PI*2); shape(g,'#f6f8fb',lw);
+  const J0=[bx,y+.02*s];
+  const a1=-Math.PI/2+.55+Math.sin(t*1.7)*(work?.22:.05);
+  const J1=[J0[0]+Math.cos(a1)*.36*s,J0[1]+Math.sin(a1)*.36*s];
+  const a2=a1+2.0+Math.sin(t*2.3+1)*(work?.28:.06);
+  const J2=[J1[0]+Math.cos(a2)*.3*s,J1[1]+Math.sin(a2)*.3*s];
+  const J3=[J2[0],J2[1]+.09*s];
+  limb(g,...J0,...J1,.11*s,W,lw); joint(g,...J0,.085*s,W,B,lw);
+  limb(g,...J1,...J2,.09*s,W,lw); joint(g,...J1,.07*s,W,B,lw);
+  limb(g,...J2,...J3,.055*s,'#cfd6de',lw); joint(g,...J2,.05*s,W,B,lw);
+  const o=.02*s+(work?(Math.sin(t*7)*.5+.5):.5)*.035*s;
+  box(g,J3[0]-.065*s,J3[1],.13*s,.04*s,'#3a4350',lw);
+  g.lineCap='butt'; g.strokeStyle=INK; g.lineWidth=.03*s;
+  g.beginPath(); g.moveTo(J3[0]-o,J3[1]+.04*s); g.lineTo(J3[0]-o,J3[1]+.1*s); g.moveTo(J3[0]+o,J3[1]+.04*s); g.lineTo(J3[0]+o,J3[1]+.1*s); g.stroke();
+}
+function drawInd(g,x,y,s,t,work){
+  const lw=LW(s), O='#ff8a3d', D='#3a4350', bx=x-.12*s;
+  shadow(g,x,y+.36*s,.34*s,.09*s);
+  box(g,bx-.25*s,y+.25*s,.5*s,.11*s,'#4a5563',lw,.02*s);
+  poly(g,[bx-.19*s,y+.26*s,bx+.19*s,y+.26*s,bx+.13*s,y+.02*s,bx-.13*s,y+.02*s],O,lw);
+  g.fillStyle=INK; for(const k of [-.12,.12]){ g.beginPath(); g.arc(bx+k*s,y+.2*s,.016*s,0,7); g.fill(); }
+  g.fillStyle='rgba(255,255,255,.35)'; g.fillRect(bx-.1*s,y+.07*s,.03*s,.14*s);
+  const J0=[bx,y-.01*s];
+  const a1=-Math.PI/2+.4+Math.sin(t*1.2)*(work?.18:.04);
+  const J1=[J0[0]+Math.cos(a1)*.4*s,J0[1]+Math.sin(a1)*.4*s];
+  const a2=a1+1.8+Math.sin(t*1.7+.5)*(work?.22:.05);
+  const J2=[J1[0]+Math.cos(a2)*.34*s,J1[1]+Math.sin(a2)*.34*s];
+  const a3=a2+.55, J3=[J2[0]+Math.cos(a3)*.14*s,J2[1]+Math.sin(a3)*.14*s];
+  const CW=[J0[0]-Math.cos(a1)*.13*s,J0[1]-Math.sin(a1)*.13*s];
+  limb(g,...J0,...CW,.12*s,D,lw);
+  limb(g,...J0,...J1,.16*s,O,lw); joint(g,...J0,.12*s,O,D,lw);
+  limb(g,...J1,...J2,.11*s,O,lw); joint(g,...J1,.085*s,O,D,lw);
+  limb(g,...J2,...J3,.035*s,'#cfd6de',lw); joint(g,...J2,.055*s,'#cfd6de',null,lw);
+  if(work&&Math.sin(t*23)>0){ g.fillStyle='#ffe29a'; for(let i=0;i<6;i++){ const an=i*1.05+t*9; g.fillRect(J3[0]+Math.cos(an)*.06*s-1,J3[1]+Math.sin(an)*.06*s-1,2.5,2.5);} }
+}
+function drawPal(g,x,y,s,t,work){
+  const lw=LW(s), C='#22d3ee', S='#9aa7b5';
+  shadow(g,x,y+.36*s,.44*s,.09*s);
+  for(const k of [-.24,-.02,.2]) box(g,x+k*s-.03*s,y+.27*s,.07*s,.07*s,'#86592b',lw);
+  box(g,x-.3*s,y+.22*s,.6*s,.06*s,'#b07d45',lw);
+  drawCarton(g,x-.14*s,y+.22*s,s*.26,s*.16,s*.06,lw);
+  drawCarton(g,x+.13*s,y+.22*s,s*.26,s*.16,s*.06,lw);
+  drawCarton(g,x-.14*s,y+.06*s,s*.26,s*.16,s*.06,lw);
+  box(g,x-.44*s,y-.62*s,.07*s,.98*s,S,lw);
+  box(g,x+.37*s,y-.62*s,.07*s,.98*s,S,lw);
+  box(g,x-.48*s,y-.68*s,.96*s,.11*s,C,lw,.02*s);
+  g.strokeStyle=INK; g.lineWidth=Math.max(1,lw*.6);
+  for(let i=0;i<6;i++){ g.beginPath(); g.moveTo(x-.4*s+i*.16*s,y-.67*s); g.lineTo(x-.34*s+i*.16*s,y-.58*s); g.stroke(); }
+  const cx=x+Math.sin(t*(work?1.6:.5))*.2*s;
+  const zy=y-.3*s+(work?Math.max(0,Math.sin(t*3.2))*.14*s:0);
+  box(g,cx-.03*s,y-.6*s,.06*s,zy-(y-.6*s),'#cfd6de',lw);
+  box(g,cx-.09*s,y-.74*s,.18*s,.14*s,'#e9eef4',lw,.02*s);
+  box(g,cx-.1*s,zy,.2*s,.045*s,'#3a4350',lw);
+  if(work&&Math.sin(t*3.2)<0) drawCarton(g,cx,zy+.2*s,s*.22,s*.14,s*.05,lw);
+}
+function drawVis(g,x,y,s,t,flash,bad){
+  const lw=LW(s), V='#a78bfa';
+  const ox=x+.26*s, oy=y-.42*s;
+  const a=flash>0?(.25+.4*flash):.14;
+  g.fillStyle=flash>0?(bad?`rgba(255,91,79,${a})`:`rgba(167,139,250,${a+.08})`):`rgba(167,139,250,${a})`;
+  g.beginPath(); g.moveTo(ox,oy); g.lineTo(ox-.26*s,y+.36*s); g.lineTo(ox+.26*s,y+.36*s); g.closePath(); g.fill();
+  shadow(g,x-.1*s,y+.36*s,.16*s,.05*s);
+  g.beginPath(); g.ellipse(x-.1*s,y+.32*s,.13*s,.04*s,0,0,Math.PI*2); shape(g,'#6b7888',lw);
+  box(g,x-.13*s,y-.56*s,.06*s,.88*s,'#9aa7b5',lw);
+  box(g,x-.13*s,y-.6*s,.36*s,.06*s,'#9aa7b5',lw);
+  box(g,x+.12*s,y-.62*s,.28*s,.17*s,'#eef2f6',lw,.03*s);
+  g.fillStyle=V; g.fillRect(x+.12*s+lw/2,y-.53*s,.28*s-lw,.03*s);
+  circ(g,ox,oy,.05*s,'#1b2533',lw); circ(g,ox,oy,.022*s,V,Math.max(1,lw*.6));
+  circ(g,x-.1*s,y-.3*s,.025*s,flash>0&&bad?'#ff5b4f':'#34d399',Math.max(1,lw*.6));
+}
+function drawAMR(g,x,y,s,face,load,t){
+  const lw=LW(s); g.save(); g.translate(x,y); g.scale(face,1);
+  shadow(g,0,.28*s,.34*s,.07*s);
+  poly(g,[-.34*s,-.02*s,.34*s,-.02*s,.29*s,-.1*s,-.29*s,-.1*s],'#f6f8fb',lw);
+  box(g,-.34*s,-.02*s,.68*s,.26*s,'#e3e9f0',lw,.05*s);
+  g.fillStyle='#34d399'; g.fillRect(-.33*s,.07*s,.66*s,.035*s);
+  g.fillStyle='rgba(255,255,255,.5)'; g.fillRect(-.3*s,0,.5*s,.02*s);
+  circ(g,-.2*s,.24*s,.065*s,'#2a3340',lw); circ(g,.2*s,.24*s,.065*s,'#2a3340',lw);
+  circ(g,.3*s,.12*s,.025*s,'#34d399',Math.max(1,lw*.6));
+  box(g,.14*s,-.19*s,.12*s,.09*s,'#2a3340',lw,.02*s);
+  g.fillStyle='rgba(52,211,153,.9)'; g.fillRect(.14*s+lw,-.155*s+Math.sin(t*6)*.02*s,.12*s-lw*2,.02*s);
+  if(load) drawCarton(g,-.08*s,-.1*s,s*.32,s*.2,s*.07,lw);
+  g.restore();
+}
+function forkBody(g,s,load,lw,col,manual,t){
+  const lift=load>0?.14*s:.02*s;
+  box(g,.12*s,-.52*s,.05*s,.76*s,'#6b7888',lw); box(g,.2*s,-.52*s,.05*s,.76*s,'#6b7888',lw);
+  box(g,.22*s,.18*s-lift,.34*s,.04*s,'#3a4350',lw);
+  box(g,.22*s,-.02*s-lift,.04*s,.22*s,'#3a4350',lw);
+  if(load>0){
+    box(g,.25*s,.13*s-lift,.32*s,.05*s,'#b07d45',lw);
+    const n=Math.min(4,load), ps=[[.33,.13],[.49,.13],[.33,-.01],[.49,-.01]];
+    for(let i=0;i<n;i++) drawCarton(g,ps[i][0]*s,ps[i][1]*s-lift,s*.15,s*.14,s*.04,lw);
+  }
+  box(g,-.36*s,-.02*s,.1*s,.26*s,'#3a4350',lw,.03*s);
+  if(manual){
+    g.lineCap='round';
+    g.strokeStyle=INK; g.lineWidth=Math.max(2,s*.045); g.beginPath(); g.moveTo(-.26*s,-.14*s); g.lineTo(-.24*s,-.5*s); g.lineTo(.1*s,-.5*s); g.lineTo(.1*s,-.14*s); g.stroke();
+    g.strokeStyle='#8795a6'; g.lineWidth=Math.max(1,s*.022); g.beginPath(); g.moveTo(-.26*s,-.14*s); g.lineTo(-.24*s,-.5*s); g.lineTo(.1*s,-.5*s); g.lineTo(.1*s,-.14*s); g.stroke();
+    box(g,-.2*s,-.3*s,.14*s,.16*s,'#fb923c',lw,.03*s);
+    circ(g,-.1*s,-.36*s,.06*s,'#d9a57a',lw);
+    g.beginPath(); g.arc(-.1*s,-.375*s,.065*s,Math.PI,0); g.closePath(); shape(g,'#f5f7fa',lw);
+  }
+  box(g,-.3*s,-.16*s,.44*s,.38*s,col,lw,.05*s);
+  g.fillStyle='rgba(255,255,255,.4)'; g.fillRect(-.26*s,-.12*s,.3*s,.025*s);
+  g.fillStyle=INK; g.fillRect(-.24*s,.05*s,.3*s,.03*s);
+  if(!manual){
+    box(g,-.16*s,-.36*s,.07*s,.2*s,'#2a3340',lw);
+    g.beginPath(); g.ellipse(-.125*s,-.37*s,.06*s,.025*s,0,0,Math.PI*2); shape(g,'#2a3340',lw);
+    circ(g,-.125*s,-.42*s,.025*s,Math.sin(t*5)>0?'#ffb81c':'#6b4a00',Math.max(1,lw*.6));
+  }
+  circ(g,-.18*s,.24*s,.08*s,'#2a3340',lw); circ(g,.08*s,.26*s,.06*s,'#2a3340',lw);
+}
+function drawFork(g,x,y,s,face,load,t,manual){
+  const lw=LW(s); g.save(); g.translate(x-.08*s*face,y); g.scale(face,1);
+  shadow(g,.05*s,.3*s,.42*s,.07*s);
+  forkBody(g,s,load,lw,manual?'#dc4a3d':'#f5c518',manual,t);
+  g.restore();
+}
+function drawOp(g,x,y,s,t,work,face=1){
+  const lw=LW(s); g.save(); g.translate(x,y); g.scale(face,1);
+  shadow(g,0,.36*s,.17*s,.05*s);
+  limb(g,-.05*s,.1*s,-.06*s,.32*s,.075*s,'#2b3a55',lw); limb(g,.05*s,.1*s,.06*s,.32*s,.075*s,'#2b3a55',lw);
+  box(g,-.11*s,.31*s,.1*s,.05*s,'#1b2230',lw,.02*s); box(g,.02*s,.31*s,.1*s,.05*s,'#1b2230',lw,.02*s);
+  const sw=work?Math.sin(t*6)*.4:.15;
+  limb(g,-.08*s,-.08*s,-.12*s,.1*s,.055*s,'#fb923c',lw);
+  box(g,-.11*s,-.17*s,.22*s,.3*s,'#fb923c',lw,.05*s);
+  g.fillStyle='#e9eef4'; g.fillRect(-.11*s+lw/2,-.03*s,.22*s-lw,.028*s); g.fillRect(-.11*s+lw/2,.05*s,.22*s-lw,.028*s);
+  g.fillStyle='rgba(10,19,32,.35)'; g.fillRect(-.012*s,-.16*s,.024*s,.28*s);
+  const sh=[.06*s,-.1*s], hand=[sh[0]+Math.cos(.35+sw)*.2*s,sh[1]+Math.sin(.35+sw)*.2*s];
+  limb(g,...sh,...hand,.055*s,'#fb923c',lw);
+  if(work) limb(g,hand[0],hand[1],hand[0]+.09*s,hand[1]+.03*s,.022*s,'#9aa7b5',lw);
+  circ(g,...hand,.035*s,'#d9a57a',lw);
+  circ(g,0,-.25*s,.075*s,'#d9a57a',lw);
+  g.beginPath(); g.arc(0,-.27*s,.085*s,Math.PI,0); g.closePath(); shape(g,'#f5f7fa',lw);
+  box(g,-.02*s,-.285*s,.13*s,.025*s,'#f5f7fa',lw);
+  g.restore();
+}
+function drawCarton(g,cx,by,w,h,d,lw){
+  poly(g,[cx-w/2,by-h,cx-w/2+d,by-h-d*.8,cx+w/2+d,by-h-d*.8,cx+w/2,by-h],'#dcb27c',lw);
+  poly(g,[cx+w/2,by-h,cx+w/2+d,by-h-d*.8,cx+w/2+d,by-d*.8,cx+w/2,by],'#a97d49',lw);
+  box(g,cx-w/2,by-h,w,h,'#c89b62',lw);
+  g.fillStyle='rgba(255,255,255,.28)'; g.fillRect(cx-w*.06,by-h,w*.12,h);
+}
+const PSTYLE={std:[.34,.24,.1,'#c89b62','#dcb27c','#a97d49'],small:[.27,.17,.08,'#3b82f6','#6ea3f8','#2563c9'],big:[.46,.32,.12,'#a8773f','#c38f53','#86592b'],boss:[.68,.46,.16,'#8a97a6','#aab5c2','#6b7888']};
+function drawProduct(g,x,y,s,type,o={}){
+  const [w0,h0,d0,fr,tp,sd]=PSTYLE[type], w=w0*s, h=h0*s, d=d0*s, lw=LW(s)*.9;
+  const cx=x-d*.4, by=y+h*.45;
+  g.fillStyle='rgba(0,0,0,.3)'; g.fillRect(cx-w/2+2,by-2,w+d*.6,3);
+  poly(g,[cx-w/2,by-h,cx-w/2+d,by-h-d*.8,cx+w/2+d,by-h-d*.8,cx+w/2,by-h],tp,lw);
+  poly(g,[cx+w/2,by-h,cx+w/2+d,by-h-d*.8,cx+w/2+d,by-d*.8,cx+w/2,by],sd,lw);
+  box(g,cx-w/2,by-h,w,h,o.hit?'#ffffff':fr,lw);
+  g.strokeStyle='rgba(10,19,32,.45)'; g.lineWidth=Math.max(1,lw*.7);
+  if(type==='std'){ g.fillStyle='rgba(255,255,255,.28)'; g.fillRect(cx-w*.06,by-h,w*.12,h); }
+  else if(type==='small'){ g.beginPath(); g.moveTo(cx-w/2,by-h*.72); g.lineTo(cx+w/2,by-h*.72); g.stroke(); g.fillStyle='rgba(10,19,32,.5)'; g.fillRect(cx-w*.15,by-h*.62,w*.3,h*.14); }
+  else if(type==='big'){ for(const k of [.33,.66]){ g.beginPath(); g.moveTo(cx-w/2,by-h*k); g.lineTo(cx+w/2,by-h*k); g.stroke(); } g.beginPath(); g.moveTo(cx-w/2,by); g.lineTo(cx+w/2,by-h); g.stroke(); }
+  else if(type==='boss'){ g.save(); rrp(g,cx-w/2,by-h*.42,w,h*.2,0); g.clip(); g.fillStyle='#ffb81c'; g.fillRect(cx-w/2,by-h*.42,w,h*.2); g.fillStyle=INK; for(let i=-2;i<10;i++){ g.beginPath(); g.moveTo(cx-w/2+i*w*.12,by-h*.22); g.lineTo(cx-w/2+i*w*.12+w*.06,by-h*.22); g.lineTo(cx-w/2+i*w*.12+w*.12,by-h*.42); g.lineTo(cx-w/2+i*w*.12+w*.06,by-h*.42); g.fill(); } g.restore();
+    circ(g,cx,by-h*.7,h*.15,'#ffb81c',lw); g.fillStyle=INK; g.font=`700 ${h*.24}px "Chakra Petch",sans-serif`; g.textAlign='center'; g.textBaseline='middle'; g.fillText('!',cx,by-h*.69); }
+  if(o.done){ circ(g,cx+w*.28,by-h*.3,Math.max(3,s*.07),'#34d399',lw); g.strokeStyle=INK; g.lineWidth=Math.max(1.2,s*.025); g.beginPath(); g.moveTo(cx+w*.28-s*.035,by-h*.3); g.lineTo(cx+w*.28-s*.008,by-h*.3+s*.03); g.lineTo(cx+w*.28+s*.04,by-h*.3-s*.03); g.stroke(); }
+  if(o.bad){ g.strokeStyle='#ff5b4f'; g.lineWidth=Math.max(2,s*.06); g.lineCap='round'; g.beginPath(); g.moveTo(cx-w*.3,by-h*.8); g.lineTo(cx+w*.3,by-h*.2); g.moveTo(cx+w*.3,by-h*.8); g.lineTo(cx-w*.3,by-h*.2); g.stroke(); }
+  return by-h-d*.8;
+}
+function drawUnit(g,type,x,y,s,t,st={}){
+  if(type==='cobot') drawCobot(g,x,y,s,t,st.work);
+  else if(type==='ind') drawInd(g,x,y,s,t,st.work);
+  else if(type==='pal') drawPal(g,x,y+s*.04,s*.84,t,st.work);
+  else if(type==='vis') drawVis(g,x,y+s*.02,s*.86,t,st.flash||0,st.bad);
+  else if(type==='amr') drawAMR(g,x,y,s,st.face||1,st.load||0,t);
+  else if(type==='fork') drawFork(g,x,y,s,st.face||1,st.load||0,t,false);
+  else if(type==='op'){ if(st.role==='drv') drawFork(g,x,y,s,st.face||1,st.load||0,t,true); else drawOp(g,x,y,s,t,st.work,st.face||1); }
+}
+
+// ================= Canvas =================
+const cv=$('#game'), ctx=cv.getContext('2d');
+let dpr=1, TS=40, cw=640, ch=400, floorCache=null;
+const layout=()=>G?G.ph:PH[0];
+function resize(){
+  const ph=layout(); dpr=Math.min(2,window.devicePixelRatio||1);
+  const board=$('#board'), w=board.clientWidth, wide=window.innerWidth>980;
+  const top=board.getBoundingClientRect().top+window.scrollY;
+  const maxH=window.innerHeight-top-14;
+  cw=w; ch=w*ph.rows/ph.cols;
+  if(wide&&ch>maxH){ ch=Math.max(340,maxH); cw=ch*ph.cols/ph.rows; }
+  cv.style.width=cw+'px'; cv.style.height=ch+'px';
+  cv.width=Math.round(cw*dpr); cv.height=Math.round(ch*dpr); TS=cw/ph.cols;
+  floorCache=null;
+}
+window.addEventListener('resize',resize);
+
+function smooth(wp){
+  const P=wp.map(([c,r])=>[c+.5,r+.5]), out=[P[0]], rad=.5;
+  for(let i=1;i<P.length-1;i++){ const a=P[i-1],c=P[i],b=P[i+1];
+    const l1=Math.hypot(c[0]-a[0],c[1]-a[1]), l2=Math.hypot(b[0]-c[0],b[1]-c[1]);
+    const d1=[(c[0]-a[0])/l1,(c[1]-a[1])/l1], d2=[(b[0]-c[0])/l2,(b[1]-c[1])/l2];
+    const S=[c[0]-d1[0]*rad,c[1]-d1[1]*rad], E=[c[0]+d2[0]*rad,c[1]+d2[1]*rad];
+    out.push(S); for(let k=1;k<=10;k++){ const q=k/10; out.push([(1-q)**2*S[0]+2*(1-q)*q*c[0]+q*q*E[0],(1-q)**2*S[1]+2*(1-q)*q*c[1]+q*q*E[1]]); } }
+  out.push(P[P.length-1]); return out;
+}
+function pathLen(P){ let L=0; for(let i=0;i<P.length-1;i++) L+=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]); return L; }
+function walk(P,step,off,fn){
+  let acc=0, next=off;
+  for(let i=0;i<P.length-1;i++){ const a=P[i], b=P[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]); if(L<1e-6) continue;
+    const tx=(b[0]-a[0])/L, ty=(b[1]-a[1])/L;
+    while(next<=acc+L){ const u=next-acc; fn(a[0]+tx*u,a[1]+ty*u,tx,ty); next+=step; }
+    acc+=L; }
+}
+
+// ================= State =================
+let G=null, mode='rent', unlocked=store.get('rd_unlock')==='1';
+const key=(c,r)=>c+','+r;
+function newGame(pi){
+  const ph=PH[pi];
+  const asm=ph.asm.map(a=>{ const P=smooth(a.path); return {...a,P,len:pathLen(P)}; });
+  const log=ph.log.map(l=>({...l,buffer:[],drop:l.lane[l.lane.length-1]}));
+  const blocked=new Set();
+  for(const a of ph.asm) for(let i=0;i<a.path.length-1;i++){ let [c,r]=a.path[i]; const [c2,r2]=a.path[i+1]; const dc=Math.sign(c2-c), dr=Math.sign(r2-r);
+    for(;;){ if(c>=0&&c<ph.cols&&r>=0&&r<ph.rows) blocked.add(key(c,r)); if(c===c2&&r===r2) break; c+=dc; r+=dr; } }
+  for(const l of ph.log){ const [bx,by,bw,bh]=l.buf; for(let c=bx;c<bx+bw;c++) for(let r=by;r<by+bh;r++) blocked.add(key(c,r)); }
+  for(const [c,r] of ph.infeed) blocked.add(key(c,r));
+  for(const [x,y,w,h] of [ph.dock,...ph.racks]) for(let c=x;c<x+w;c++) for(let r=y;r<y+h;r++) blocked.add(key(c,r));
+  for(const l of ph.log) walk(l.lane,.1,0,(x,y)=>blocked.add(key(Math.floor(x),Math.floor(y))));
+  G={pi,ph,asm,log,blocked,cash:ph.cash,share:100,wave:0,queue:[],waveT:0,items:[],units:[],fx:[],floats:[],
+     pick:null,sel:null,selCT:false,hover:null,speed:1,paused:false,state:'play',running:false,stalled:false,stallT:0,
+     per:{rev:0,proc:0,opex:0,shown:true},rankSaved:false,
+     st:{delivered:0,lost:0,rev:0,proc:0,capex:0,opex:0,scrapSaved:0,scrap:0,broken:0,interest:0},tour:false,moveUnit:null};
+  myKey=null; $('#menu').hidden=true; $('#end').hidden=true; $('#fc').hidden=false; $('#toast').hidden=true; clearTimeout(toastTimer);
+  buildCards(); resize(); refreshUI(); resize();
+  if(ph.pilot) setTimeout(startTour,250);
+}
+function zoneAt(c,r){ if(!G) return null; for(const z of G.ph.zones){ const [x,y,w,h]=z.r; if(c>=x&&c<x+w&&r>=y&&r<y+h) return z; } return null; }
+const inCT=(c,r)=>{ const [x,y,w,h]=G.ph.ct; return c>=x&&c<x+w&&r>=y&&r<y+h; };
+const equipCount=()=>G.units.filter(u=>u.type!=='op').length;
+const ctPeople=()=>G.units.filter(u=>u.role==='ct').length;
+const ctSlots=()=>Math.floor(equipCount()/2);
+const ctEff=()=>Math.min(ctPeople(),ctSlots());
+const dueOf=u=>u.mode==='rent'?R[u.type].rent:u.mode==='staff'?R.op.salary:0;
+const opexTotal=()=>G.units.reduce((a,u)=>a+dueOf(u),0);
+const defectP=()=>Math.max(.01,DEFECT-CT_DEFECT*ctEff());
+const breakP=base=>Math.max(.01,base-CT_BREAK*ctEff());
+function spec(u){ if(u.type==='op') return u.role==='drv'?OPD:OPA; return R[u.type]; }
+
+function forecast(){
+  if(!G||G.wave>=G.ph.waves.length) return null;
+  const n=G.wave+1; let V=0;
+  for(const [type,cnt] of G.ph.waves[n-1]) V+=cnt*PR[type].V*G.ph.vmul;
+  let opex=0; for(const u of G.units) if(u.paidFor<n) opex+=dueOf(u);
+  const need=V+opex, avail=G.cash+G.ph.credit;
+  const rev=2*V*(1-defectP())*(1+CT_VALUE*ctEff());
+  return {n,V,opex,need,rev,status:G.cash>=need?'ok':avail>=need?'tight':'short',short:need-avail};
+}
+function startWave(){
+  if(!G||G.state!=='play'||G.queue.length||G.wave>=G.ph.waves.length) return;
+  if(!G.per.shown&&G.wave>0) showSummary();
+  G.wave++; G.waveT=0; G.per={rev:0,proc:0,opex:0,shown:false};
+  let due=0; for(const u of G.units){ const d=dueOf(u); if(d&&u.paidFor<G.wave){ due+=d; u.paidFor=G.wave; } }
+  if(due){ G.cash-=due; G.st.opex+=due; G.per.opex+=due; toast(t('opexCharged',{v:'<span class="n neg">−'+money(due)+'</span>'}),2200); }
+  let time=0; const q=[];
+  for(const [type,n,iv] of G.ph.waves[G.wave-1]){ for(let i=0;i<n;i++){ q.push({type,t:time}); time+=iv??PR[type].iv; } time+=1.2; }
+  G.queue=q; G.running=true; if(G.pick&&roundLock(G.pick)) G.pick=null;
+  if(q.some(x=>x.type==='boss')) setTimeout(()=>toast(t('bossWarn'),2200),2300);
+  refreshUI();
+}
+function spawn(type){
+  const d=PR[type], n=G.asm.length, a=G.asm[0], V=d.V*G.ph.vmul;
+  G.items.push({type,V,stageMax:V/n,stageV:V/n,line:0,seg:0,x:a.P[0][0],y:a.P[0][1],prog:0,spent:0,q:0,
+    bad:type!=='boss'&&Math.random()<defectP(),inspected:false,removing:0,hit:0,wob:Math.random()*6,brk:null});
+}
+function process(it,amt){
+  const avail=G.cash+G.ph.credit; if(avail<=0){ G.stalled=true; return 0; }
+  const a=Math.min(amt,it.stageV,avail); if(a<=0) return 0;
+  G.cash-=a; it.stageV-=a; it.spent+=a; it.hit=.08; G.st.proc+=a; G.per.proc+=a;
+  if(it.stageV<=.001) it.stageV=0;
+  return a;
+}
+function loseItem(it,x,y,label){
+  const d=PR[it.type]; G.share-=d.loss; G.st.lost++;
+  G.floats.push({x,y,text:label+' −'+d.loss+'%',color:'#ff5b4f',t:0,max:1.4});
+}
+function breakItem(it,x,y){ G.st.broken++; G.floats.push({x,y:y-.3,text:t('broken')+' −'+money(it.spent),color:'#fb923c',t:0,max:1.4}); }
+function deliver(it,x,y){
+  if(it.bad){ G.st.scrap++; G.floats.push({x,y:y-.3,text:t('scrap')+' −'+money(it.spent),color:'#ff5b4f',t:0,max:1.4}); return; }
+  const v=2*it.V*(1+it.q/100)*(1+CT_VALUE*ctEff());
+  G.cash+=v; G.st.rev+=v; G.per.rev+=v; G.st.delivered++;
+  G.floats.push({x,y:y-.3,text:'+'+money(v),color:'#34d399',t:0,max:1.2});
+}
+
+// ================= Update =================
+function update(dt){
+  if(G.queue.length){ G.waveT+=dt; while(G.queue.length&&G.queue[0].t<=G.waveT) spawn(G.queue.shift().type); }
+  G.stalled=false;
+  for(const it of G.items){ if(it.hit>0) it.hit-=dt; it.inVis=false; }
+  for(const u of G.units){ if(u.role==='ct') continue; if(spec(u).zone==='asm') updateRobot(u,dt); }
+  for(const it of G.items){
+    if(it.removing>0){ it.removing-=dt; if(it.removing<=0) it.gone=true; continue; }
+    const P=G.asm[it.line].P; let rem=PR[it.type].speed*G.ph.smul*dt, end=false;
+    while(rem>0&&!end){ const b=P[it.seg+1], dx=b[0]-it.x, dy=b[1]-it.y, d=Math.hypot(dx,dy);
+      if(d<=rem){ it.x=b[0]; it.y=b[1]; it.seg++; rem-=d; it.prog+=d; if(it.seg>=P.length-1) end=true; }
+      else { it.x+=dx/d*rem; it.y+=dy/d*rem; it.prog+=rem; rem=0; } }
+    if(end){ it.gone=true;
+      if(it.stageV<=0) G.log[G.asm[it.line].log].buffer.push({it,wait:0,res:null});
+      else loseItem(it,it.x,it.y,t('unfinished')); }
+  }
+  G.items=G.items.filter(it=>!it.gone);
+  for(const L of G.log){
+    for(const b of L.buffer){ b.wait+=dt; if(!b.res&&b.wait>G.ph.timeout){ b.gone=true; loseItem(b.it,L.pick[0],L.pick[1]-.6,t('late')); } }
+    L.buffer=L.buffer.filter(b=>!b.gone);
+  }
+  for(const u of G.units){ if(u.role==='ct') continue; if(spec(u).zone==='log') updateVehicle(u,dt); }
+  for(const f of G.fx) f.t+=dt; G.fx=G.fx.filter(f=>f.t<f.max);
+  for(const f of G.floats) f.t+=dt; G.floats=G.floats.filter(f=>f.t<f.max);
+  if(G.stalled) G.stallT=.6; else if(G.stallT>0) G.stallT-=dt;
+  if(G.share<=0&&G.state==='play'){ G.share=0; finish(false); return; }
+  const running=G.queue.length>0||G.items.length>0||G.log.some(L=>L.buffer.length)||G.units.some(u=>u.load&&u.load.length);
+  if(G.running&&!running){ G.running=false; showSummary(); if(G.wave>=G.ph.waves.length) finish(true); refreshUI(); }
+  else G.running=running;
+}
+function updateRobot(u,dt){
+  const def=spec(u), cx=u.c+.5, cy=u.r+.5; u.anim+=dt;
+  const inRange=it=>it.removing<=0&&Math.hypot(it.x-cx,it.y-cy)<=def.range;
+  if(def.vision){
+    if(u.flash>0) u.flash-=dt*2;
+    for(const it of G.items){ if(!inRange(it)) continue;
+      if(!it.inspected){ it.inspected=true;
+        if(it.bad){ it.removing=.7; it.revealed=true; G.st.scrapSaved++; u.flash=1; u.flashBad=true;
+          G.floats.push({x:it.x,y:it.y-.4,text:t('scrapSaved'),color:'#a78bfa',t:0,max:1.4}); continue; }
+        it.q=Math.min(Q_MAX,it.q+Q_FIRST); if(!(u.flash>0)){ u.flash=.6; u.flashBad=false; } }
+      if(!it.inVis){ it.inVis=true; it.q=Math.min(Q_MAX,it.q+Q_RATE*dt); } }
+    return;
+  }
+  u.cd-=dt; let best=null, bv=-1;
+  for(const it of G.items){ if(it.stageV<=0||!inRange(it)) continue;
+    const v=u.type==='ind'?(1-it.stageV/it.stageMax)*1e6+it.prog:(it.stageV<it.stageMax?1e6:0)+it.prog+it.line*1000; if(v>bv){bv=v;best=it;} }
+  const ok=G.cash+G.ph.credit>0; u.work=!!best&&ok;
+  if(best){ u.face=best.x<cx-.1?-1:1; if(!ok) G.stalled=true; }
+  if(best&&u.cd<=0){
+    u.cd=1/def.rate;
+    if(def.splash){ for(const it of G.items) if(it.stageV>0&&it.removing<=0&&Math.hypot(it.x-best.x,it.y-best.y)<=def.splash) process(it,def.dmg);
+      G.fx.push({k:'ring',x:best.x,y:best.y,r:def.splash,color:def.color,t:0,max:.4}); }
+    else {
+      if(u.type==='op'){
+        if(best.brk===null) best.brk=Math.random()<breakP(BREAK_OP)?.2+Math.random()*.7:-1;
+        process(best,def.dmg); best.q=Math.max(0,best.q-def.qLoss);
+        if(best.brk>0&&best.spent/best.V>=best.brk&&best.removing<=0){ best.removing=.6; best.broken=true; breakItem(best,best.x,best.y); }
+      } else process(best,def.dmg);
+      G.fx.push({k:'spark',x:best.x,y:best.y,color:def.color,t:0,max:.25}); }
+  }
+}
+function follow(u,dt){
+  let step=spec(u).speed*dt;
+  while(step>0&&u.path.length){ const [tx,ty]=u.path[0], dx=tx-u.x, dy=ty-u.y, d=Math.hypot(dx,dy);
+    if(Math.abs(dx)>.02) u.face=dx<0?-1:1;
+    if(d<=step){ u.x=tx; u.y=ty; u.path.shift(); step-=d; } else { u.x+=dx/d*step; u.y+=dy/d*step; step=0; } }
+  return u.path.length===0;
+}
+const toPickPath=(u,L)=>[[u.x,L.pick[1]],L.pick];
+const homePath=(u,L)=>[[u.c+.5,L.pick[1]],[u.c+.5,u.r+.55]];
+function reserve(u,L){ const cap=spec(u).cap; let n=0; for(const b of L.buffer){ if(n>=cap) break; if(!b.res){ b.res=u; n++; } } return n; }
+function take(u,L){ const cap=spec(u).cap;
+  for(const b of L.buffer){ if(u.load.length>=cap) break; if(b.res===u||!b.res){ u.load.push(b.it); b.gone=true; } }
+  L.buffer=L.buffer.filter(b=>!b.gone); }
+function updateVehicle(u,dt){
+  const def=spec(u), L=G.log[u.seg]; u.anim+=dt;
+  const free=()=>L.buffer.some(b=>!b.res);
+  switch(u.state){
+    case 'home': if(free()){ reserve(u,L); u.path=toPickPath(u,L); u.state='toPick'; break; } follow(u,dt); break;
+    case 'toPick': if(follow(u,dt)){ u.state='loading'; u.t=def.load; u.wait=0; } break;
+    case 'loading':
+      u.t-=dt; if(u.t>0) break; take(u,L);
+      if(def.cap>1&&u.load.length<def.cap&&u.wait<2.5&&G.running){ u.wait+=dt; break; }
+      if(u.load.length){ u.path=L.lane.slice(1).map(p=>[...p]); u.state='toDrop'; } else { u.path=homePath(u,L); u.state='home'; } break;
+    case 'toDrop': if(follow(u,dt)){ u.state='unloading'; u.t=def.load; } break;
+    case 'unloading':
+      u.t-=dt; if(u.t>0) break;
+      for(const it of u.load){ if(u.type==='op'&&Math.random()<breakP(BREAK_DRV)) breakItem(it,L.drop[0],L.drop[1]); else arrive(it,L); }
+      u.load=[]; { const back=L.lane.slice(0,-1).reverse().map(p=>[...p]);
+        if(free()){ reserve(u,L); u.path=back; u.state='toPick'; } else { u.path=[...back,...homePath(u,L)]; u.state='home'; } } break;
+  }
+}
+function arrive(it,L){
+  if(L.next!=null){ const a=G.asm[L.next]; it.line=L.next; it.seg=0; it.x=a.P[0][0]; it.y=a.P[0][1]; it.stageV=it.stageMax; it.prog=0; it.gone=false; G.items.push(it); }
+  else deliver(it,L.drop[0],L.drop[1]);
+}
+
+// ================= Placement & actions =================
+function canPlace(type,c,r){
+  const ph=G.ph; if(c<0||r<0||c>=ph.cols||r>=ph.rows) return 'out';
+  if(G.blocked.has(key(c,r))||inCT(c,r)) return 'busy';
+  if(G.units.some(u=>u.c===c&&u.r===r)) return 'unit';
+  const z=zoneAt(c,r); if(!z) return 'zone';
+  if(R[type].zone!=='any'&&z.k!==R[type].zone) return 'zone';
+  return 'ok';
+}
+function tap(c,r){
+  if(!G||G.state!=='play'||G.tour) return;
+  if(G.moveUnit){ const u=G.moveUnit, st=canPlace('op',c,r);
+    if(u.c===c&&u.r===r){ G.moveUnit=null; G.pick=null; G.sel=u; refreshUI(); return; }
+    if(st==='out') return;
+    if(st!=='ok'){ toast(t('busy'),1300); return; }
+    const z=zoneAt(c,r); detach(u); u.c=c; u.r=r; u.role=z.k==='asm'?'asm':'drv'; u.seg=z.i; u.x=c+.5; u.y=r+.55; u.state='home'; u.path=[]; u.load=[]; u.cd=0;
+    G.floats.push({x:c+.5,y:r,text:t('moved'),color:'#fb923c',t:0,max:1});
+    G.moveUnit=null; G.pick=null; G.sel=u; refreshUI(); return; }
+  const hit=G.units.find(u=>u.c===c&&u.r===r);
+  if(!G.pick&&inCT(c,r)){ G.selCT=true; G.sel=null; refreshUI(); return; }
+  if(hit&&!G.pick){ G.sel=hit; G.selCT=false; refreshUI(); return; }
+  if(G.pick){
+    const st=canPlace(G.pick,c,r);
+    if(st==='unit'){ G.sel=hit; G.pick=null; refreshUI(); return; }
+    if(st==='out') return;
+    if(st==='zone'){ toast(t('wrongZone'),1500); return; }
+    if(st==='busy'){ if(inCT(c,r)){ G.pick=null; G.selCT=true; refreshUI(); } else toast(t('busy'),1300); return; }
+    if(roundLock(G.pick)){ toast(t('lockedRound'),2000); G.pick=null; refreshUI(); return; }
+    const def=R[G.pick], people=!!def.people, umode=people?'staff':mode;
+    const price=people?def.salary:umode==='buy'?def.buy:def.rent;
+    if(G.cash<price){ toast(t('noCash'),1400); return; }
+    G.cash-=price;
+    const z=zoneAt(c,r);
+    const u={type:G.pick,c,r,mode:umode,role:people?(z.k==='asm'?'asm':'drv'):null,paidFor:G.running?G.wave:G.wave+1,anim:Math.random()*5,cd:0,face:1,flash:0,
+      x:c+.5,y:r+.55,state:'home',load:[],path:[],seg:z.i};
+    if(umode==='buy') G.st.capex+=price; else { G.st.opex+=price; G.per.opex+=price; }
+    G.units.push(u);
+    G.floats.push({x:c+.5,y:r,text:'−'+money(price),color:people?'#fb923c':'#ffb81c',t:0,max:1});
+    refreshUI(); return;
+  }
+  G.sel=null; G.selCT=false; refreshUI();
+}
+function detach(u){
+  if(u.load&&u.load.length){ const L=G.log[u.seg]; for(const it of u.load) L.buffer.unshift({it,wait:0,res:null}); u.load=[]; }
+  for(const L of G.log) for(const b of L.buffer) if(b.res===u) b.res=null;
+}
+function removeUnit(){
+  const u=G.sel; if(!u) return;
+  if(u.mode==='buy'){ const v=R[u.type].buy*.5; G.cash+=v; G.st.capex-=v; G.floats.push({x:u.c+.5,y:u.r,text:'+'+money(v),color:'#ffb81c',t:0,max:1}); }
+  if(u.mode==='staff'){ const v=R.op.sever; G.cash-=v; G.st.opex+=v; G.per.opex+=v; G.floats.push({x:u.c+.5,y:u.r,text:'−'+money(v),color:'#fb923c',t:0,max:1}); }
+  detach(u); G.units=G.units.filter(x=>x!==u); G.sel=null; refreshUI();
+}
+function trainUnit(){
+  const u=G.sel; if(!u||u.type!=='op') return;
+  if(ctPeople()>=ctSlots()){ toast(t('noSlot'),2200); return; }
+  if(G.cash<R.op.train){ toast(t('noCash'),1400); return; }
+  G.cash-=R.op.train; G.st.opex+=R.op.train; G.per.opex+=R.op.train;
+  detach(u); const [x,y,w]=G.ph.ct;
+  G.floats.push({x:x+w/2,y:y,text:t('trained'),color:'#7dd3fc',t:0,max:1.4});
+  u.role='ct'; u.c=-1; u.r=-1; G.sel=null; G.selCT=true; refreshUI();
+}
+function fireCT(){
+  const u=G.units.find(x=>x.role==='ct'); if(!u) return;
+  G.cash-=R.op.sever; G.st.opex+=R.op.sever; G.per.opex+=R.op.sever;
+  G.units=G.units.filter(x=>x!==u); refreshUI();
+}
+function tileFromEvent(ev){ const r=cv.getBoundingClientRect(), ph=G.ph; return [Math.floor((ev.clientX-r.left)/r.width*ph.cols),Math.floor((ev.clientY-r.top)/r.height*ph.rows)]; }
+cv.addEventListener('pointermove',ev=>{ if(G) G.hover=tileFromEvent(ev); });
+cv.addEventListener('pointerleave',()=>{ if(G) G.hover=null; });
+cv.addEventListener('pointerdown',ev=>{ if(!G) return; const [c,r]=tileFromEvent(ev); G.hover=[c,r]; tap(c,r); });
+
+// ================= Render =================
+function floorLayer(ph){
+  const c=document.createElement('canvas'); c.width=Math.round(cw*dpr); c.height=Math.round(ch*dpr);
+  const g=c.getContext('2d'); g.scale(dpr,dpr); const s=TS;
+  g.fillStyle='#0c1726'; g.fillRect(0,0,cw,ch);
+  let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  for(let i=0;i<cw*ch/90;i++){ g.fillStyle=rnd()>.5?'rgba(255,255,255,.028)':'rgba(0,0,0,.18)'; g.fillRect(rnd()*cw,rnd()*ch,1.3,1.3); }
+  for(const z of ph.zones){ const [x,y,w,h]=z.r; g.fillStyle=z.k==='asm'?'rgba(46,139,255,.06)':'rgba(255,184,28,.035)'; g.fillRect(x*s,y*s,w*s,h*s); }
+  // overhead light pools
+  for(let yy=1.5;yy<ph.rows;yy+=3.5) for(let xx=2;xx<ph.cols;xx+=4){ const gr=g.createRadialGradient(xx*s,yy*s,0,xx*s,yy*s,s*2.6); gr.addColorStop(0,'rgba(150,190,255,.07)'); gr.addColorStop(1,'rgba(150,190,255,0)'); g.fillStyle=gr; g.fillRect((xx-2.6)*s,(yy-2.6)*s,s*5.2,s*5.2); }
+  g.strokeStyle='rgba(142,164,189,.07)'; g.lineWidth=1;
+  for(let c2=1;c2<ph.cols;c2++){ g.beginPath(); g.moveTo(c2*s,0); g.lineTo(c2*s,ch); g.stroke(); }
+  for(let r=1;r<ph.rows;r++){ g.beginPath(); g.moveTo(0,r*s); g.lineTo(cw,r*s); g.stroke(); }
+  g.strokeStyle='rgba(0,0,0,.35)';
+  for(let c2=2;c2<ph.cols;c2+=2){ g.beginPath(); g.moveTo(c2*s+.5,0); g.lineTo(c2*s+.5,ch); g.stroke(); }
+  g.strokeStyle='rgba(255,184,28,.6)'; g.lineWidth=Math.max(1.5,s*.05); g.setLineDash([s*.34,s*.16]);
+  for(const z of ph.zones) if(z.k==='log'){ const [x,y,w,h]=z.r; g.strokeRect(x*s+3,y*s+3,w*s-6,h*s-6); }
+  g.setLineDash([]);
+  g.strokeStyle='#1c2d44'; g.lineWidth=4; g.strokeRect(2,2,cw-4,ch-4);
+  // structural columns along zone boundaries (decorative)
+  const ys=new Set(); for(const z of ph.zones){ if(z.r[2]<ph.cols) continue; ys.add(z.r[1]); ys.add(z.r[1]+z.r[3]); }
+  for(const yy of ys){ if(yy<=0||yy>=ph.rows) continue; for(let xx=4;xx<ph.cols;xx+=4){ const X=xx*s, Y=yy*s, k=s*.11;
+    g.fillStyle='rgba(0,0,0,.4)'; g.fillRect(X-k+2,Y-k+3,k*2,k*2); g.fillStyle='#34465e'; g.fillRect(X-k,Y-k,k*2,k*2); g.strokeStyle=INK; g.lineWidth=1.5; g.strokeRect(X-k,Y-k,k*2,k*2);
+    g.fillStyle='#ffb81c'; g.fillRect(X-k,Y+k*.35,k*2,k*.35); } }
+  return c;
+}
+function render(time){
+  const g=ctx, s=TS, ph=layout(); g.setTransform(dpr,0,0,dpr,0,0);
+  if(!floorCache||floorCache.ph!==ph) floorCache={ph,c:floorLayer(ph)};
+  g.drawImage(floorCache.c,0,0,cw,ch);
+  g.font=`600 ${Math.max(9,s*.22)}px "Chakra Petch",sans-serif`; g.textBaseline='top'; g.textAlign='left';
+  const multi=ph.asm.length>1;
+  for(const lb of ph.labels){ g.fillStyle=lb.k==='asm'?'#5aa5ff':'rgba(255,184,28,.9)';
+    const txt=(lb.k==='asm'?t('zoneA'):t('zoneL'))+(multi?' '+(lb.i+1):''); g.fillText(txt,lb.x*s,lb.y*s); }
+  if(G&&G.pick){ const zk=R[G.pick].zone; if(zk!=='any') for(const z of ph.zones) if(z.k!==zk){ const [x,y,w,h]=z.r; g.fillStyle='rgba(4,8,14,.55)'; g.fillRect(x*s,y*s,w*s,h*s); } }
+  for(const L of ph.log) drawLane(g,L,s,time);
+  drawStaging(g,ph.dock,s);
+  const lines=G?G.asm:ph.asm.map(a=>({P:smooth(a.path)}));
+  for(const a of lines) drawConveyor(g,a.P,s,time);
+  const p0=ph.asm[0].path[0]; hazard(g,0,p0[1]*s+s*.12,s*.14,s*.76);
+  g.fillStyle='#ffb81c'; g.textBaseline='bottom'; g.textAlign='left'; g.font=`600 ${Math.max(9,s*.2)}px "Chakra Petch",sans-serif`; g.fillText('▶ '+t('demand'),s*.2,p0[1]*s+s*.12);
+  const LOG=G?G.log:ph.log;
+  for(const L of LOG) drawBuffer(g,L.buf,s);
+  for(const [c,r] of ph.infeed) drawInfeed(g,c,r,s,time);
+  drawDock(g,ph.dock,s,time);
+  if(!G) for(const rk of ph.racks) drawRack(g,rk,s);
+  drawCT(g,ph.ct,s,time,G?ctPeople():0,G?ctSlots():0,G&&G.selCT);
+  if(!G) return;
+  for(const u of G.units){ if(u.role==='ct') continue; if(spec(u).zone==='log') drawPad(g,u,s); else drawFootprint(g,u,s); }
+  if(G.sel&&spec(G.sel).range) rangeCircle(g,(G.sel.c+.5)*s,(G.sel.r+.5)*s,spec(G.sel).range*s,spec(G.sel).color);
+  if(G.sel&&spec(G.sel).zone==='asm'){ g.strokeStyle='#ffb81c'; g.lineWidth=2; g.strokeRect(G.sel.c*s+1,G.sel.r*s+1,s-2,s-2); }
+  for(const L of G.log){ const [bx,by,bw]=L.buf; const n=L.buffer.length, per=Math.max(1,bw*2);
+    L.buffer.slice(0,per*2).forEach((b,i)=>{ const col=i%per, row=Math.floor(i/per);
+      const x=(bx+.25+col*.5)*s, y=(by+.6-row*.26)*s; const urg=b.wait/G.ph.timeout;
+      drawProduct(g,x,y,s*.58,b.it.type,{done:true});
+      if(!b.res&&urg>.5){ g.strokeStyle=urg>.8?'#ff5b4f':'#ffb81c'; g.lineWidth=2.2; g.beginPath(); g.arc(x,y-s*.08,s*.2,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-urg)); g.stroke(); } });
+    if(n>per*2){ g.fillStyle='#e9f0f8'; g.font=`600 ${Math.max(9,s*.2)}px "IBM Plex Mono",monospace`; g.textAlign='right'; g.textBaseline='top'; g.fillText('+'+(n-per*2),(bx+bw)*s-4,by*s+3); } }
+  const list=[];
+  for(const u of G.units){ if(u.role==='ct') continue; const z=spec(u).zone;
+    if(z==='asm') list.push({y:u.r+.5,f:()=>drawUnit(g,u.type,(u.c+.5)*s,(u.r+.58)*s,s*1.1,time+u.anim,{work:u.work,flash:u.flash,bad:u.flashBad,role:u.role,face:u.face})});
+    else list.push({y:u.y,f:()=>{ const sc=u.type==='amr'?.85:.95; drawUnit(g,u.type,u.x*s,u.y*s,s*sc,time,{face:u.face,load:u.load.length,role:u.role});
+      if(u===G.sel){ g.strokeStyle='#ffb81c'; g.lineWidth=1.5; g.beginPath(); g.ellipse(u.x*s,u.y*s+s*.26,s*.4,s*.11,0,0,Math.PI*2); g.stroke(); } }}); }
+  for(const it of G.items) list.push({y:it.y,f:()=>drawItem(g,it,s,time)});
+  for(const rk of ph.racks) list.push({y:rk[1]+rk[3]-.01,f:()=>drawRack(g,rk,s)});
+  list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
+  for(const f of G.fx){ const a=1-f.t/f.max; g.globalAlpha=a;
+    if(f.k==='ring'){ g.strokeStyle=f.color; g.lineWidth=3; g.beginPath(); g.arc(f.x*s,f.y*s,f.r*s*(.35+.65*f.t/f.max),0,Math.PI*2); g.stroke(); }
+    else { g.fillStyle=f.color; for(let i=0;i<6;i++){ const an=i*1.05+f.t*4, rr=s*.28*f.t/f.max+s*.05; g.fillRect(f.x*s+Math.cos(an)*rr-1.5,f.y*s-s*.1+Math.sin(an)*rr-1.5,3,3); } }
+    g.globalAlpha=1; }
+  if(G.pick&&G.hover&&G.state==='play'){ const [c,r]=G.hover; const st=canPlace(G.pick,c,r);
+    if(st!=='out'){ const ok=st==='ok', z=zoneAt(c,r), role=G.pick==='op'?(z&&z.k==='log'?'drv':'asm'):null;
+      const sp=G.pick==='op'?(role==='drv'?OPD:OPA):R[G.pick];
+      if(sp.range) rangeCircle(g,(c+.5)*s,(r+.5)*s,sp.range*s,ok?sp.color:'#ff5b4f');
+      if(!ok){ g.fillStyle='rgba(255,91,79,.2)'; g.fillRect(c*s,r*s,s,s); }
+      const isLog=sp.zone==='log';
+      g.globalAlpha=.65; drawUnit(g,G.pick,(c+.5)*s,(r+(isLog?.55:.58))*s,isLog?s*(G.pick==='amr'?.85:.95):s*1.1,time,{face:1,role}); g.globalAlpha=1; } }
+  g.textAlign='center'; g.textBaseline='middle';
+  for(const f of G.floats){ g.globalAlpha=Math.max(0,1-f.t/f.max); g.font=`600 ${Math.max(10,s*.24)}px "IBM Plex Mono",monospace`;
+    g.lineWidth=3; g.strokeStyle='rgba(8,17,29,.85)'; g.strokeText(f.text,f.x*s,(f.y-.3-f.t*.5)*s); g.fillStyle=f.color; g.fillText(f.text,f.x*s,(f.y-.3-f.t*.5)*s); }
+  g.globalAlpha=1;
+}
+function drawItem(g,it,s,time){
+  const x=it.x*s, y=it.y*s+Math.sin(time*5+it.wob)*s*.01;
+  if(it.removing>0){ g.globalAlpha=Math.min(1,it.removing/.7); }
+  const top=drawProduct(g,x,y,s,it.type,{done:it.stageV<=0,bad:it.revealed||it.broken,hit:it.hit>0});
+  g.globalAlpha=1;
+  if(it.removing>0) return;
+  const bw=Math.max(s*.42,PSTYLE[it.type][0]*s), bx=x-bw/2;
+  let by=top-s*.1;
+  if(it.stageV>0){ const f=1-it.stageV/it.stageMax;
+    g.fillStyle='rgba(8,17,29,.85)'; g.fillRect(bx-1,by-1,bw+2,s*.065+2); g.fillStyle='#2e8bff'; g.fillRect(bx,by,bw*f,s*.065); by-=s*.075; }
+  if(it.q>0){ g.fillStyle='rgba(8,17,29,.85)'; g.fillRect(bx-1,by-1,bw+2,s*.05+2); g.fillStyle='#a78bfa'; g.fillRect(bx,by,bw*it.q/Q_MAX,s*.05); }
+}
+function drawConveyor(g,P,s,time){
+  const Q=P.map(([x,y])=>[x*s,y*s]);
+  const stroke=(w,col)=>{ g.beginPath(); g.moveTo(Q[0][0],Q[0][1]); for(let i=1;i<Q.length;i++) g.lineTo(Q[i][0],Q[i][1]); g.lineWidth=w; g.strokeStyle=col; g.lineJoin='round'; g.lineCap='butt'; g.stroke(); };
+  g.save(); g.translate(0,s*.06); stroke(s*.86,'rgba(0,0,0,.35)'); g.restore();
+  stroke(s*.84,INK); stroke(s*.78,'#4b5b6f'); stroke(s*.7,'#6f8095'); stroke(s*.64,'#27313f'); stroke(s*.58,'#151c27');
+  const sp=.22, off=(time*1.0)%sp, half=s*.27;
+  g.lineCap='butt';
+  walk(P,sp,off,(x,y,tx,ty)=>{ const nx=-ty, ny=tx, X=x*s, Y=y*s;
+    g.strokeStyle='#070b12'; g.lineWidth=Math.max(2,s*.1); g.beginPath(); g.moveTo(X-nx*half,Y-ny*half); g.lineTo(X+nx*half,Y+ny*half); g.stroke();
+    g.strokeStyle='#4f5e71'; g.lineWidth=Math.max(1.5,s*.075); g.beginPath(); g.moveTo(X-nx*half,Y-ny*half); g.lineTo(X+nx*half,Y+ny*half); g.stroke();
+    g.strokeStyle='#8a9aae'; g.lineWidth=Math.max(1,s*.022); g.beginPath(); g.moveTo(X-nx*half-tx*s*.018,Y-ny*half-ty*s*.018); g.lineTo(X+nx*half-tx*s*.018,Y+ny*half-ty*s*.018); g.stroke(); });
+  g.fillStyle='#1d2632';
+  walk(P,.5,.25,(x,y,tx,ty)=>{ const nx=-ty, ny=tx; for(const k of [-.36,.36]){ g.beginPath(); g.arc((x+nx*k)*s,(y+ny*k)*s,Math.max(1,s*.022),0,7); g.fill(); } });
+  g.fillStyle='rgba(255,184,28,.85)';
+  walk(P,2,1,(x,y,tx,ty)=>{ const nx=-ty, ny=tx, X=(x+nx*.36)*s, Y=(y+ny*.36)*s, a=s*.07;
+    g.beginPath(); g.moveTo(X+tx*a,Y+ty*a); g.lineTo(X-tx*a+nx*a*.7,Y-ty*a+ny*a*.7); g.lineTo(X-tx*a-nx*a*.7,Y-ty*a-ny*a*.7); g.closePath(); g.fill(); });
+  const e=P[P.length-1], e0=P[P.length-2], L=Math.hypot(e[0]-e0[0],e[1]-e0[1])||1, tx=(e[0]-e0[0])/L, ty=(e[1]-e0[1])/L, nx=-ty, ny=tx;
+  const mx=(e[0]-tx*.3+nx*.5)*s, my=(e[1]-ty*.3+ny*.5)*s, lw=LW(s);
+  box(g,mx-s*.12,my-s*.09,s*.24,s*.18,'#5d6d80',lw,s*.03);
+  g.fillStyle='#2e8bff'; g.fillRect(mx-s*.12+lw,my-s*.09+lw,s*.24-lw*2,s*.045);
+  g.strokeStyle=INK; g.lineWidth=1; for(let k=-2;k<=2;k++){ g.beginPath(); g.moveTo(mx+k*s*.04,my-s*.02); g.lineTo(mx+k*s*.04,my+s*.07); g.stroke(); }
+}
+function drawLane(g,L,s,time){
+  const P=L.lane.map(([x,y])=>[x*s,y*s]); if(P.length<2) return;
+  const path=()=>{ g.beginPath(); g.moveTo(P[0][0],P[0][1]); for(let i=1;i<P.length;i++) g.lineTo(P[i][0],P[i][1]); };
+  g.lineJoin='round'; g.lineCap='round';
+  path(); g.strokeStyle='rgba(233,240,248,.55)'; g.lineWidth=s*.56; g.stroke();
+  path(); g.strokeStyle='#111b28'; g.lineWidth=s*.5; g.stroke();
+  path(); g.strokeStyle='rgba(255,184,28,.6)'; g.lineWidth=Math.max(1.5,s*.03); g.setLineDash([s*.16,s*.14]); g.lineDashOffset=-time*s*.6; g.stroke(); g.setLineDash([]); g.lineDashOffset=0;
+  walk(L.lane,1,.3,(x,y)=>{ const X=x*s,Y=y*s,k=s*.075; g.fillStyle='#e9f0f8'; g.fillRect(X-k,Y-k,k*2,k*2); g.fillStyle=INK;
+    g.fillRect(X-k*.75,Y-k*.75,k*.6,k*.6); g.fillRect(X+k*.15,Y+k*.15,k*.6,k*.6); g.fillRect(X+k*.15,Y-k*.75,k*.6,k*.3); g.fillRect(X-k*.75,Y+k*.35,k*.3,k*.4); });
+  g.fillStyle='rgba(233,240,248,.75)';
+  walk(L.lane,1,.8,(x,y,tx,ty)=>{ const X=x*s,Y=y*s,a=s*.1,nx=-ty,ny=tx;
+    g.beginPath(); g.moveTo(X+tx*a,Y+ty*a); g.lineTo(X-tx*a*.4+nx*a,Y-ty*a*.4+ny*a); g.lineTo(X-tx*a*.1,Y-ty*a*.1); g.lineTo(X-tx*a*.4-nx*a,Y-ty*a*.4-ny*a); g.closePath(); g.fill(); });
+  // pick station marker
+  const [px,py]=L.pick; g.strokeStyle='rgba(52,211,153,.8)'; g.lineWidth=2; g.setLineDash([4,3]); g.strokeRect((px-.32)*s,(py-.26)*s,s*.64,s*.52); g.setLineDash([]);
+}
+function drawStaging(g,[x,y,w,h],s){
+  g.strokeStyle='rgba(233,240,248,.28)'; g.lineWidth=1.5; g.setLineDash([5,4]);
+  for(let r=y;r<y+h;r++){ g.strokeRect((x-.92)*s,(r+.16)*s,s*.74,s*.68); }
+  g.setLineDash([]);
+}
+function drawRack(g,[x,y,w,h],s){
+  const lw=LW(s), X=x*s, by=(y+h)*s-s*.1, W=w*s, H=s*.86, d=s*.16;
+  g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(X+3,by-s*.02,W+d,s*.1);
+  const levels=[by-s*.04,by-H*.52];
+  // back uprights
+  for(let i=0;i<=w;i++) box(g,X+i*s-s*.025+d,by-H-d*.8,s*.05,H,'#1e4f9a',lw*.8);
+  for(const ly of levels) box(g,X+d,ly-d*.8-s*.04,W,s*.04,'#c2410c',lw*.6);
+  // pallets with cartons
+  for(let i=0;i<w;i++) for(let li=0;li<levels.length;li++){ const ly=levels[li], bx=X+i*s+s*.08;
+    box(g,bx,ly-s*.07,s*.84,s*.06,'#b07d45',lw*.7);
+    if((i*3+li)%5!==4){ drawCarton(g,bx+s*.22,ly-s*.07,s*.36,s*.22,s*.1,lw*.8); drawCarton(g,bx+s*.62,ly-s*.07,s*.36,s*.22,s*.1,lw*.8);
+      if(li===0&&(i%2===0)) drawCarton(g,bx+s*.42,ly-s*.29,s*.34,s*.18,s*.09,lw*.8); } }
+  for(const ly of levels) box(g,X,ly-s*.02,W,s*.05,'#f97316',lw);
+  for(let i=0;i<=w;i++){ box(g,X+i*s-s*.03,by-H,s*.06,H+s*.06,'#2e6bd0',lw); g.fillStyle='rgba(255,255,255,.25)'; g.fillRect(X+i*s-s*.015,by-H+2,s*.012,H-4); }
+  g.strokeStyle=INK; g.lineWidth=lw; g.beginPath(); g.moveTo(X,by-H); g.lineTo(X+d,by-H-d*.8); g.lineTo(X+W+d,by-H-d*.8); g.lineTo(X+W,by-H); g.stroke();
+}
+function drawBuffer(g,[bx,by,bw,bh],s){
+  const x=bx*s+3, y=by*s+3, w=bw*s-6, h=bh*s-6, lw=LW(s);
+  box(g,x,y,w,h,'#3d4b5d',lw,s*.04);
+  g.fillStyle='#1a2230'; g.fillRect(x+s*.06,y+s*.06,w-s*.12,h-s*.12);
+  g.strokeStyle='#56667a'; g.lineWidth=Math.max(1,s*.04);
+  for(let yy=y+s*.1;yy<y+h-s*.06;yy+=s*.12){ g.beginPath(); g.moveTo(x+s*.07,yy); g.lineTo(x+w-s*.07,yy); g.stroke(); }
+  hazardH(g,x,y+h-s*.07,w,s*.07);
+  g.fillStyle='rgba(255,184,28,.9)'; g.font=`700 ${Math.max(8,s*.15)}px "Chakra Petch",sans-serif`; g.textBaseline='top'; g.textAlign='left'; g.fillText(t('buffer'),x+s*.08,y+s*.02);
+}
+function drawInfeed(g,c,r,s,time){
+  const x=c*s+s*.1, y=r*s+s*.1, w=s*.8, lw=LW(s);
+  box(g,x,y,w,w,'#3d4b5d',lw,s*.05); g.fillStyle='#1a2230'; g.fillRect(x+s*.07,y+s*.07,w-s*.14,w-s*.14);
+  const p=(time*.8)%1; g.fillStyle='#2e8bff'; g.globalAlpha=.4+.6*(1-p);
+  g.beginPath(); g.moveTo(c*s+s*.35,r*s+s*.35+p*s*.15); g.lineTo(c*s+s*.65,r*s+s*.35+p*s*.15); g.lineTo(c*s+s*.5,r*s+s*.62+p*s*.15); g.closePath(); g.fill(); g.globalAlpha=1;
+  g.fillStyle='#7cb8ff'; g.font=`700 ${Math.max(7,s*.14)}px "Chakra Petch",sans-serif`; g.textAlign='center'; g.textBaseline='top'; g.fillText(t('infeed'),c*s+s*.5,r*s+s*.14);
+}
+function drawDock(g,[x,y,w,h],s,time){
+  const lw=LW(s), X=x*s;
+  g.fillStyle='#1a2638'; g.fillRect(X,y*s,w*s,h*s);
+  for(let i=0;i<h;i++){ const Y=(y+i)*s;
+    // dock leveler plate
+    box(g,X+s*.02,Y+s*.2,s*.26,s*.6,'#5d6d80',lw*.8);
+    g.strokeStyle='rgba(10,19,32,.5)'; g.lineWidth=1; for(let k=0;k<5;k++){ g.beginPath(); g.moveTo(X+s*.04,Y+s*(.26+k*.11)); g.lineTo(X+s*.26,Y+s*(.3+k*.11)); g.stroke(); }
+    // door frame + open trailer
+    box(g,X+s*.28,Y+s*.08,s*.72,s*.84,'#0f1622',lw);
+    box(g,X+s*.36,Y+s*.16,s*.64,s*.68,'#d9dee6',lw*.8);
+    g.fillStyle='#2b3546'; g.fillRect(X+s*.42,Y+s*.22,s*.58,s*.56);
+    const full=(Math.sin(time*.3+i*2)+1)/2;
+    for(let k=0;k<3;k++) if(k<1+full*2) drawCarton(g,X+s*(.56+k*.0),Y+s*(.74-k*.17),s*.24,s*.15,s*.06,lw*.7);
+    for(let k=0;k<2;k++) if(k<full*2) drawCarton(g,X+s*.82,Y+s*(.74-k*.17),s*.22,s*.15,s*.05,lw*.7);
+    // bumpers
+    g.fillStyle=INK; g.fillRect(X+s*.26,Y+s*.18,s*.06,s*.12); g.fillRect(X+s*.26,Y+s*.7,s*.06,s*.12);
+    hazard(g,X+s*.28,Y+s*.08,s*.05,s*.84);
+    circ(g,X+s*.15,Y+s*.11,Math.max(2,s*.045),Math.sin(time*2+i)>-.4?'#34d399':'#1f5c44',lw*.7);
+  }
+  g.fillStyle='#34d399'; g.font=`700 ${Math.max(8,s*.19)}px "Chakra Petch",sans-serif`; g.textAlign='right'; g.textBaseline='bottom'; g.fillText(t('dock')+' ▶',(x+w)*s-4,y*s-3);
+}
+function drawCT(g,[x,y,w,h],s,time,people,slots,sel){
+  const X=x*s+4, Y=y*s+s*.34, W=w*s-8, H=h*s-s*.42, lw=LW(s);
+  g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(X+3,Y+5,W,H);
+  box(g,X,Y,W,H,'#12263f',lw,s*.06);
+  g.fillStyle='rgba(125,211,252,.08)'; g.fillRect(X+3,Y+3,W-6,H*.55);
+  g.strokeStyle='rgba(125,211,252,.55)'; g.lineWidth=1; for(let k=1;k<4;k++){ g.beginPath(); g.moveTo(X+W*k/4,Y+3); g.lineTo(X+W*k/4,Y+H*.55); g.stroke(); }
+  const ns=4; for(let i=0;i<ns;i++){ const sx=X+W*.08+i*(W*.84/ns), sw=W*.84/ns-4, sy=Y+H*.14, sh=H*.3;
+    box(g,sx,sy,sw,sh,'#050b14',Math.max(1,lw*.7),2);
+    g.strokeStyle=i%2?'#34d399':'#7dd3fc'; g.lineWidth=1.2; g.beginPath();
+    for(let k=0;k<=6;k++){ const px=sx+3+k*(sw-6)/6, py=sy+sh*.7-Math.abs(Math.sin(time*1.5+k*.9+i))*sh*.45; k?g.lineTo(px,py):g.moveTo(px,py); } g.stroke(); }
+  box(g,X+W*.05,Y+H*.62,W*.9,H*.12,'#5d6d80',lw);
+  const seats=Math.max(slots,people,1), per=Math.min(seats,6);
+  for(let i=0;i<per;i++){ const px=per===1?X+W/2:X+W*(.14+i*.72/(per-1)), py=Y+H*.86;
+    if(i<people){ circ(g,px,py-s*.02,s*.07,'#d9a57a',lw); g.beginPath(); g.arc(px,py-s*.035,s*.078,Math.PI,0); g.closePath(); shape(g,'#f5f7fa',lw); box(g,px-s*.08,py+s*.04,s*.16,s*.08,'#fb923c',lw,s*.03); }
+    else { g.strokeStyle='rgba(125,211,252,.45)'; g.lineWidth=1; g.setLineDash([2,2]); g.beginPath(); g.arc(px,py,s*.07,0,7); g.stroke(); g.setLineDash([]); } }
+  g.strokeStyle=INK; g.lineWidth=2; g.beginPath(); g.moveTo(X+W-s*.2,Y); g.lineTo(X+W-s*.2,Y-s*.22); g.stroke();
+  circ(g,X+W-s*.2,Y-s*.24,s*.04,Math.sin(time*4)>0?'#7dd3fc':'#1e4a66',lw*.7);
+  g.fillStyle='#7dd3fc'; g.font=`700 ${Math.max(8,s*.17)}px "Chakra Petch",sans-serif`; g.textAlign='left'; g.textBaseline='bottom';
+  g.fillText(t('ctLabel')+'  '+people+'/'+slots,X,Y-3);
+  if(sel){ g.strokeStyle='#ffb81c'; g.lineWidth=2; g.strokeRect(X-2,Y-2,W+4,H+4); }
+}
+function drawFootprint(g,u,s){
+  const x=u.c*s, y=u.r*s, lw=Math.max(1,s*.02);
+  if(u.type==='op'){ // anti-fatigue mat
+    rrp(g,x+s*.16,y+s*.2,s*.68,s*.68,s*.06); g.fillStyle='#1c2430'; g.fill(); g.strokeStyle='#ffb81c'; g.lineWidth=lw*1.5; g.stroke();
+    g.strokeStyle='rgba(255,255,255,.06)'; g.lineWidth=1; for(let k=.26;k<.84;k+=.1){ g.beginPath(); g.moveTo(x+s*.18,y+s*k); g.lineTo(x+s*.82,y+s*k); g.stroke(); } return; }
+  if(u.type==='ind'){ // hatched safety zone
+    g.save(); rrp(g,x+s*.04,y+s*.06,s*.92,s*.9,s*.04); g.clip(); g.fillStyle='rgba(255,184,28,.12)'; g.fillRect(x,y,s,s);
+    g.strokeStyle='rgba(255,184,28,.35)'; g.lineWidth=Math.max(1,s*.03); for(let k=-1;k<2;k+=.16){ g.beginPath(); g.moveTo(x+k*s,y+s); g.lineTo(x+(k+1)*s,y); g.stroke(); } g.restore();
+    rrp(g,x+s*.04,y+s*.06,s*.92,s*.9,s*.04); g.strokeStyle='rgba(255,184,28,.7)'; g.lineWidth=lw*1.5; g.stroke(); }
+  const k=s*.26, cx=x+s*.5, cy=y+s*.84; // steel base plate with anchor bolts
+  box(g,cx-k,cy-k*.45,k*2,k*.9,'#46566c',lw,s*.03);
+  g.fillStyle='#1d2632'; for(const [a,b] of [[-.8,-.25],[.8,-.25],[-.8,.25],[.8,.25]]){ g.beginPath(); g.arc(cx+a*k,cy+b*k,Math.max(1,s*.025),0,7); g.fill(); }
+}
+function drawPad(g,u,s){
+  const x=u.c*s, y=u.r*s, sel=u===G.sel, col=u.type==='op'?'rgba(251,146,60,.55)':'rgba(52,211,153,.55)';
+  g.strokeStyle=sel?'#ffb81c':col; g.lineWidth=sel?2:1.2; rrp(g,x+s*.1,y+s*.12,s*.8,s*.76,s*.08); g.stroke();
+  g.fillStyle=col; g.beginPath(); g.moveTo(x+s*.54,y+s*.2); g.lineTo(x+s*.4,y+s*.5); g.lineTo(x+s*.52,y+s*.5); g.lineTo(x+s*.46,y+s*.78); g.lineTo(x+s*.62,y+s*.44); g.lineTo(x+s*.5,y+s*.44); g.closePath(); g.fill();
+}
+function rangeCircle(g,x,y,r,col){ g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fillStyle=col+'1a'; g.fill(); g.strokeStyle=col+'99'; g.lineWidth=1.5; g.setLineDash([5,5]); g.stroke(); g.setLineDash([]); }
+function hazard(g,x,y,w,h){ g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip(); g.fillStyle='#ffb81c'; g.fillRect(x,y,w,h); g.fillStyle=INK; const st=Math.max(6,w*1.6);
+  for(let yy=y-w*2;yy<y+h+w;yy+=st){ g.beginPath(); g.moveTo(x,yy); g.lineTo(x+w,yy-w); g.lineTo(x+w,yy-w+st/2); g.lineTo(x,yy+st/2); g.fill(); } g.restore(); }
+function hazardH(g,x,y,w,h){ g.save(); g.beginPath(); g.rect(x,y,w,h); g.clip(); g.fillStyle='#ffb81c'; g.fillRect(x,y,w,h); g.fillStyle=INK; const st=Math.max(6,h*2.4);
+  for(let xx=x-h*2;xx<x+w+h;xx+=st){ g.beginPath(); g.moveTo(xx,y+h); g.lineTo(xx+h,y); g.lineTo(xx+h+st/2,y); g.lineTo(xx+st/2,y+h); g.fill(); } g.restore(); }
+
+// ================= UI =================
+let toastTimer=0;
+function toast(html,ms=2400){ const el=$('#toast'); el.innerHTML=html; el.hidden=false; clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.hidden=true,ms); }
+function showSummary(){
+  if(!G||G.per.shown||G.wave===0) return; G.per.shown=true;
+  const intr=G.cash>0?G.cash*INTEREST:0;
+  if(intr){ G.cash+=intr; G.st.interest+=intr; const [dx,dy]=G.log[G.log.length-1].drop; G.floats.push({x:dx-1.5,y:dy-1,text:t('interestT')+' +'+money(intr),color:'#ffb81c',t:0,max:2.2}); }
+  const p=G.per, net=p.rev-p.proc-p.opex+intr;
+  toast(`<b>${t('turnDone',{n:G.wave})}</b> · ${t('rev')} <span class="n pos">+${money(p.rev)}</span> · ${t('proc')} <span class="n neg">−${money(p.proc)}</span> · ${t('opexW')} <span class="n neg">−${money(p.opex)}</span> · ${t('intW')} <span class="n pos">+${money(intr)}</span> · ${t('net')} <span class="n ${net>=0?'pos':'neg'}">${net>=0?'+':''}${money(net)}</span>`,5000);
+}
+function finish(win){
+  G.state='over'; if(win&&G.pi===1){ unlocked=true; store.set('rd_unlock','1'); }
+  const assets=G.units.filter(u=>u.mode==='buy').reduce((a,u)=>a+R[u.type].buy*.5,0);
+  G.score=Math.round((G.cash+assets-G.ph.cash)*Math.max(0,G.share)/100);
+  G.lastWin=win; $('#end').hidden=false;
+  const nm=store.get('rd_name'); if(nm&&!$('#rkName').value) $('#rkName').value=nm;
+  const co=store.get('rd_co'); if(co&&!$('#rkCo').value) $('#rkCo').value=co;
+  $('#rkSave').disabled=false; G.rankMsg=null; G.rankPos=null;
+  refreshUI();
+}
+function fillEnd(){
+  if(!G||G.state!=='over') return; const win=G.lastWin, S=G.st;
+  $('#endKicker').textContent=t(win?'winK':'loseK'); $('#endTitle').textContent=t(win?(G.ph.pilot?'pilotWinT':'winT'):'loseT'); $('#endMsg').textContent=t(win?(G.ph.pilot?'pilotWinM':'winM'):'loseM');
+  $('#eScore').textContent=money(G.score); $('#eCash').textContent=money(G.cash); $('#eShare').textContent=Math.max(0,Math.round(G.share))+'%';
+  $('#eDelivered').textContent=S.delivered; $('#eLost').textContent=S.lost;
+  $('#eRev').textContent=money(S.rev); $('#eProc').textContent=money(S.proc);
+  $('#eCapex').textContent=money(S.capex); $('#eOpex').textContent=money(S.opex);
+  $('#eScrapSaved').textContent=S.scrapSaved; $('#eInterest').textContent=money(S.interest); $('#eBroken').textContent=S.broken;
+  $('#bNextPhase').hidden=!(win&&G.pi<2);
+  $('#rkPhase').textContent=phaseLabel(G.pi);
+  $('#rkName').placeholder=t('rkName'); $('#rkCo').placeholder=t('rkCo');
+  $('#rkNote').textContent=G.rankBusy?t('rkSaving'):G.rankSaved?(G.rankShared?(G.rankPos?t('rkPos',{r:G.rankPos.rank,n:G.rankPos.total}):t('rkSaved')):t('rkLocal')):(G.rankMsg||t('rkFormula')+' '+t('rkPublic'));
+}
+
+// ranking: shared db when this view has it, device fallback otherwise
+let DB=null, sharedRows=[], rankTab=0, myKey=null;
+const phaseLabel=n=>n===0?t('rkPilot'):t('rkPhase',{n});
+const localRanks=()=>{ try{ const v=JSON.parse(store.get('rd_rank_v3')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } };
+function allRanks(phase){
+  const loc=localRanks().map(r=>({...r,local:true}));
+  const rows=[...sharedRows,...loc.filter(l=>!sharedRows.some(s=>s.ts===l.ts&&s.name===l.name))];
+  return rows.filter(r=>r&&r.phase===phase&&typeof r.score==='number'&&typeof r.name==='string').sort((a,b)=>b.score-a.score);
+}
+function rankHTML(rows,limit){
+  if(!rows.length) return `<li class="empty">${esc(t('rkEmpty'))}</li>`;
+  return rows.slice(0,limit).map((r,i)=>`<li class="${myKey&&r.ts===myKey.ts&&r.name===myKey.name?'me':''}"><b>${i+1}</b><span class="nm">${esc(r.name)}${r.company?`<small>${esc(r.company)}</small>`:''}${r.local?`<small>· ${esc(t('rkDevice'))}</small>`:''}</span><span class="sc">${money(r.score)}</span></li>`).join('');
+}
+function renderRanks(){
+  $('#rkMenu').innerHTML=rankHTML(allRanks(rankTab),5);
+  for(const n of [0,1,2]){ const b=$('#rt'+n); b.textContent=phaseLabel(n); b.classList.toggle('on',rankTab===n); }
+  if(G&&G.state==='over') $('#rkEnd').innerHTML=rankHTML(allRanks(G.pi),10);
+}
+let RB=null;
+function initDB(){
+  const hook=()=>{ if(RB||!window.RaaSRank) return; RB=window.RaaSRank;
+    try{ RB.subscribe(rows=>{ sharedRows=rows; renderRanks(); }); }catch(e){ console.warn('ranking',e); RB=null; } };
+  hook(); window.addEventListener('raasrank-ready',hook);
+}
+// name moderation: blocks common profanity in PT/ES/EN (accents and leetspeak normalized)
+const BAD_ANY=['caralho','buceta','arrombad','fodase','foda-se','porra','merda','cacete','punheta','xoxota','cuzao','vagabund','desgraca','filhadaputa','filhodaputa','mierda','gilipollas','pendejo','cabron','hijodeputa','fuck','bitch','pussy','asshole','motherf','hitler'];
+const BAD_TOKEN=['puta','puto','foda','fodido','fudido','viado','bosta','otario','piranha','corno','babaca','joder','cono','verga','culo','shit','cunt','bastard','nazi','cu','fdp','vsf','pqp','tnc','krl','crl','ass','vtnc','pnc'];
+function normName(x){ return x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[0]/g,'o').replace(/[@4]/g,'a').replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[5$]/g,'s').replace(/7/g,'t'); }
+function badWord(x){ if(!x) return false; const n=normName(x), flat=n.replace(/[^a-z]/g,''), toks=n.split(/[^a-z]+/).filter(Boolean);
+  return toks.some(k=>BAD_TOKEN.includes(k))||BAD_ANY.some(w=>flat.includes(w.replace(/[^a-z]/g,''))); }
+async function saveRank(ev){
+  if(ev) ev.preventDefault(); if(!G||G.state!=='over'||G.rankSaved||G.rankBusy) return;
+  const name=$('#rkName').value.trim().replace(/\s+/g,' ').slice(0,24); if(!name){ $('#rkName').focus(); return; }
+  const company=$('#rkCo').value.trim().replace(/\s+/g,' ').slice(0,30);
+  if(badWord(name)||badWord(company)){ G.rankMsg=t('rkBad'); fillEnd(); $('#rkName').focus(); return; }
+  G.rankMsg=null; store.set('rd_name',name); store.set('rd_co',company);
+  const e={name,company,phase:G.pi,score:Math.round(G.score),share:Math.max(0,Math.round(G.share)),delivered:G.st.delivered|0,win:!!G.lastWin,ts:Date.now(),v:5};
+  G.rankBusy=true; $('#rkSave').disabled=true; myKey={ts:e.ts,name:e.name}; fillEnd();
+  let shared=false;
+  if(RB){ try{ await RB.save(e); shared=true; try{ G.rankPos=await RB.position(e); }catch(_){ G.rankPos=null; } }catch(err){ console.warn('ranking save',err); } }
+  if(!shared){ const l=localRanks(); l.push(e); store.set('rd_rank_v3',JSON.stringify(l.slice(-200))); }
+  G.rankBusy=false; G.rankSaved=true; G.rankShared=shared; fillEnd(); renderRanks();
+}
+$('#rkForm').addEventListener('submit',saveRank);
+document.querySelectorAll('[data-rt]').forEach(b=>b.addEventListener('click',()=>{ rankTab=+b.dataset.rt; renderRanks(); }));
+
+function iconCanvas(type,px){ const c=document.createElement('canvas'); c.width=px*2; c.height=px*2; const g=c.getContext('2d'); g.scale(2,2);
+  const z=R[type].zone, s=z==='log'?px*(type==='amr'?.9:.82):type==='op'?px*.95:px*.7, yy=z==='log'?px*.52:type==='op'?px*.5:px*.56;
+  drawUnit(g,type,px/2+(z==='log'?-px*.02:px*.04),yy,s,.8,{face:1,load:type==='fork'?2:1,role:'asm'}); return c; }
+function buildCards(){
+  for(const [id,zone] of [['#cardsA','asm'],['#cardsL','log'],['#cardsP','any']]){
+    const wrap=$(id); wrap.innerHTML='';
+    ORDER.filter(k=>R[k].zone===zone).forEach(k=>{ const i=ORDER.indexOf(k);
+      const b=document.createElement('button'); b.className='card'; b.id='card-'+k;
+      b.innerHTML=`<span class="ic"></span><div><span class="nm">${t(k)}</span><span class="key">${i+1}</span>${R[k].people?'':`<span class="lock">${t('betweenTurns')}</span>`}</div><div class="pr"></div>`;
+      b.querySelector('.ic').replaceWith(iconCanvas(k,48));
+      b.addEventListener('click',()=>selectPick(k)); wrap.appendChild(b); });
+  }
+  const lg=$('#legend'); lg.innerHTML='';
+  for(const k of ['std','small','big','boss']){ const sp=document.createElement('span'); const c=document.createElement('canvas'); c.width=52; c.height=52; const g=c.getContext('2d'); g.scale(2,2);
+    drawProduct(g,13,14,k==='boss'?30:k==='big'?40:46,k); sp.appendChild(c); const vm=G?G.ph.vmul:1, em=document.createElement('em'); em.innerHTML=esc(t(k))+'<small>'+esc(t('costSell',{c:money(PR[k].V*vm),v:money(PR[k].V*vm*2)}))+'</small>'; sp.appendChild(em); lg.appendChild(sp); }
+  const cn=document.createElement('p'); cn.textContent=t('costNote'); lg.appendChild(cn);
+  const p=document.createElement('p'); p.textContent=t('defectNote'); lg.appendChild(p);
+  const q=document.createElement('p'); q.innerHTML='<i></i>'+esc(t('qualityNote')); lg.appendChild(q);
+}
+function priceHTML(k){ const d=R[k];
+  if(d.people) return `<span class="act">${money(d.salary)}${t('perTurn')}</span><div>${t('salary')}</div>`;
+  const r=`${money(d.rent)}${t('perTurn')}`, b=`${money(d.buy)}`;
+  return mode==='rent'?`<span class="act">${r}</span><div>${t('buy')} ${b}</div>`:`<span class="act">${b}</span><div>${t('rent')} ${r}</div>`; }
+const roundLock=k=>!!G&&G.running&&!R[k].people;
+function selectPick(k){ if(!G||G.state!=='play'||G.tour) return; if(roundLock(k)){ toast(t('lockedRound'),2000); return; } G.moveUnit=null; G.pick=G.pick===k?null:k; G.sel=null; G.selCT=false; refreshUI(); }
+function setMode(m){ mode=m; refreshUI(); }
+function refreshUI(){
+  document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  document.documentElement.lang=lang;
+  $('#mRent').classList.toggle('on',mode==='rent'); $('#mBuy').classList.toggle('on',mode==='buy');
+  ORDER.forEach(k=>{ const c=$('#card-'+k); if(!c) return; c.querySelector('.pr').innerHTML=priceHTML(k); c.classList.toggle('sel',!!G&&G.pick===k); c.classList.toggle('locked',roundLock(k)); });
+  $('#ph2').disabled=!unlocked; $('#ph2desc').textContent=unlocked?t('p2desc'):t('locked');
+  fillEnd(); renderRanks();
+  const nb=$('#bNext'), info=$('#info');
+  if(!G){ nb.textContent=t('start',{n:1}); nb.disabled=true; info.innerHTML=`<p>${t('hint')}</p>`; $('#fc').hidden=true; return; }
+  const last=G.wave>=G.ph.waves.length;
+  nb.disabled=G.state!=='play'||G.queue.length>0||last;
+  nb.textContent=G.state==='over'?t(G.lastWin?'done':'loseK'):G.queue.length?t('running'):last?t('running'):t('start',{n:G.wave+1});
+  nb.classList.toggle('pulse',!nb.disabled&&!G.running);
+  $('#bPause').textContent=t(G.paused?'resume':'pause');
+  $('#bSpeed').textContent=G.speed+'x'; $('#bSpeed').classList.toggle('on',G.speed>1);
+  if(G.moveUnit){ info.innerHTML=`<h3 style="color:#fb923c">${t('move')}</h3><p>${t('moveHint')}</p>`; }
+  else if(G.selCT){
+    const n=ctPeople(), sl=ctSlots(), e=ctEff();
+    info.innerHTML=`<h3 style="color:#7dd3fc">${t('ct')}</h3><p>${t('ctD')}</p><dl><dt>${t('ctSeats')}</dt><dd>${n}/${sl}</dd><dt>${t('ctActive')}</dt><dd>${e}</dd><dt>${t('ctValue')}</dt><dd>+${pct(CT_VALUE*100*e)}</dd><dt>${t('ctDefect')}</dt><dd>${pct(defectP()*100)}</dd><dt>${t('ctBreak')}</dt><dd>${pct(breakP(BREAK_OP)*100)}</dd></dl>${n>sl?`<p class="neg">${t('ctOver',{n:sl})}</p>`:''}${n?`<button class="btn danger" id="bCTFire">${t('ctFire',{v:money(R.op.sever)})}</button>`:`<p>${t('ctEmpty')}</p>`}`;
+    const b=$('#bCTFire'); if(b) b.onclick=fireCT;
+  } else if(G.sel){
+    const u=G.sel, d=spec(u); let stats='', title=t(u.type), badge='', acts='';
+    if(u.type==='op'){
+      title=t(u.role==='drv'?'opDrv':'opAsm');
+      stats=u.role==='drv'?`<dt>${t('capacity')}</dt><dd>${d.cap} ${t('items')}</dd><dt>${t('speed')}</dt><dd>${d.speed}</dd><dt>${t('breakChance')}</dt><dd>${pct(breakP(BREAK_DRV)*100)}</dd>`
+        :`<dt>${t('power')}</dt><dd>${money(d.dmg*d.rate)}/s</dd><dt>${t('range')}</dt><dd>${d.range}</dd><dt>${t('qualityLoss')}</dt><dd>−${pct(d.qLoss)} ${t('perHit')}</dd><dt>${t('breakChance')}</dt><dd>${pct(breakP(BREAK_OP)*100)}</dd>`;
+      badge=`<span class="badge staff">${t('staff')} · ${money(R.op.salary)}${t('perTurn')}</span>`;
+      const slot=ctPeople()<ctSlots();
+      acts=`<div class="row"><button class="btn" id="bMove">${t('move')}</button><button class="btn" id="bTrain" ${slot?'':'disabled'}>${t('train',{v:money(R.op.train)})}</button>${slot?'':`<p>${t('noSlot')}</p>`}<button class="btn danger" id="bRemove">${t('fire',{v:money(R.op.sever)})}</button></div>`;
+    } else {
+      if(d.vision) stats=`<dt>${t('inspect')}</dt><dd>+${Q_FIRST}%</dd><dt>${t('fill')}</dt><dd>+${pct(Q_RATE)}/s · ${t('upTo')} ${Q_MAX}%</dd><dt>${t('range')}</dt><dd>${d.range}</dd>`;
+      else if(d.zone==='asm') stats=`<dt>${t('power')}</dt><dd>${money(d.dmg*d.rate)}/s${d.splash?' ×n':''}</dd><dt>${t('range')}</dt><dd>${d.range}</dd>`;
+      else stats=`<dt>${t('capacity')}</dt><dd>${d.cap} ${t('items')}</dd><dt>${t('speed')}</dt><dd>${d.speed}</dd>`;
+      badge=`<span class="badge ${u.mode==='rent'?'rent':''}">${t(u.mode==='rent'?'rented':'owned')} · ${u.mode==='rent'?money(d.rent)+t('perTurn'):money(d.buy)}</span>`;
+      acts=`<button class="btn" id="bRemove">${u.mode==='buy'?t('sell',{v:money(d.buy*.5)}):t('giveBack')}</button>`;
+    }
+    info.innerHTML=`<h3 style="color:${d.color}">${title}</h3>${badge}<dl>${stats}</dl>${acts}`;
+    $('#bRemove').onclick=removeUnit; const bt=$('#bTrain'); if(bt) bt.onclick=trainUnit;
+    const bm=$('#bMove'); if(bm) bm.onclick=()=>{ G.moveUnit=u; G.pick='op'; G.sel=null; refreshUI(); };
+  } else if(G.pick){ const d=R[G.pick]; info.innerHTML=`<h3 style="color:${d.color}">${t(G.pick)}</h3><p>${t(G.pick+'D')}</p><p>${t(d.zone==='asm'?'zoneAsm':d.zone==='log'?'zoneLog':'zoneAny')}</p>`; }
+  else info.innerHTML=`<p>${t('hint')}</p>`;
+  hudTick(true);
+}
+let lastHud='';
+function hudTick(force){
+  if(!G) return;
+  const k=[Math.round(G.cash),Math.round(G.share),G.wave,G.units.length,ctPeople(),G.stallT>0,lang,mode,G.running,G.state].join('|'); if(k===lastHud&&!force) return; lastHud=k;
+  $('#hCash').textContent=money(G.cash); $('#cCash').classList.toggle('warn',G.cash<0);
+  $('#hShare').textContent=Math.max(0,Math.round(G.share))+'%';
+  const sb=$('#hShareBar'); sb.style.width=Math.max(0,G.share)+'%'; sb.style.background=G.share>50?'var(--ok)':G.share>25?'var(--amber)':'var(--danger)';
+  $('#hTurn').textContent=G.wave+'/'+G.ph.waves.length;
+  $('#hOpex').textContent=money(opexTotal()); $('#hCapex').textContent=money(G.st.capex);
+  $('#stall').hidden=!(G.stallT>0&&G.state==='play');
+  ORDER.forEach(x=>{ const c=$('#card-'+x); if(!c) return; const d=R[x]; c.classList.toggle('poor',G.cash<(d.people?d.salary:mode==='buy'?d.buy:d.rent)); c.classList.toggle('locked',roundLock(x)); });
+  const f=forecast(), fc=$('#fc');
+  if(!f||G.state!=='play'){ fc.hidden=true; return; }
+  fc.hidden=false;
+  $('#fcTtl').textContent=t('fcTitle',{n:f.n}); $('#fcProc').textContent=money(f.V); $('#fcOpex').textContent=money(f.opex);
+  $('#fcNeed').textContent=money(f.need); $('#fcRev').textContent=money(f.rev);
+  const pill=$('#fcPill'); pill.className='pill '+f.status;
+  pill.textContent=f.status==='ok'?t('fcOk'):f.status==='tight'?t('fcTight'):t('fcShort',{v:money(f.short)});
+}
+const TOUR=[{},{el:'#cCash'},{el:'#cOpex'},{el:'#fc'},{el:'.mode'},{zone:'asm'},{el:'#cardsA'},{zone:'log'},{el:'#cardsP'},{el:'#bNext'}];
+let tourI=-1;
+function startTour(){ if(!G||G.state!=='play') return; G.tour=true; G.pick=null; G.sel=null; tourI=0; $('#tour').hidden=false; showTourStep(); }
+function endTour(){ if(G) G.tour=false; tourI=-1; $('#tour').hidden=true; window.scrollTo({top:0}); }
+function tourRect(st){
+  if(st.el){ const el=$(st.el); if(!el||el.hidden) return null; const r=el.getBoundingClientRect(); return r.width?r:null; }
+  if(st.zone&&G){ const r=cv.getBoundingClientRect(); let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(const z of G.ph.zones) if(z.k===st.zone){ const [x,y,w,h]=z.r; x0=Math.min(x0,x); y0=Math.min(y0,y); x1=Math.max(x1,x+w); y1=Math.max(y1,y+h); }
+    const sx=r.width/G.ph.cols, sy=r.height/G.ph.rows; return {left:r.left+x0*sx,top:r.top+y0*sy,width:(x1-x0)*sx,height:(y1-y0)*sy}; }
+  return null;
+}
+function showTourStep(){
+  const steps=T[lang].tour_||T.pt.tour_, st=TOUR[tourI]; if(!st){ endTour(); return; }
+  $('#tourTitle').textContent=steps[tourI][0]; $('#tourText').textContent=steps[tourI][1];
+  $('#tourStep').textContent=(tourI+1)+'/'+TOUR.length;
+  $('#tourNext').textContent=tourI===TOUR.length-1?t('tourDone'):t('tourNext'); $('#tourSkip').textContent=t('tourSkip');
+  const target=st.el?$(st.el):(st.zone?cv:null);
+  if(target){ const r=target.getBoundingClientRect(); if(r.top<0||r.bottom>window.innerHeight) target.scrollIntoView({block:'center'}); }
+  else window.scrollTo({top:0});
+  requestAnimationFrame(()=>requestAnimationFrame(placeTour));
+}
+function placeTour(){
+  if(tourI<0) return; const st=TOUR[tourI], spot=$('#tourSpot'), tip=$('#tourTip'), r=tourRect(st);
+  const vw=window.innerWidth, vh=window.innerHeight, pad=6, tw=tip.offsetWidth, th=tip.offsetHeight;
+  if(!r){ spot.className='spot center'; spot.removeAttribute('style'); tip.style.left=Math.max(16,(vw-tw)/2)+'px'; tip.style.top=Math.max(16,vh*.32-th/2)+'px'; return; }
+  spot.className='spot'; spot.style.left=(r.left-pad)+'px'; spot.style.top=(r.top-pad)+'px'; spot.style.width=(r.width+pad*2)+'px'; spot.style.height=(r.height+pad*2)+'px';
+  let top=r.top+r.height+pad+12; if(top+th>vh-12) top=r.top-pad-12-th; if(top<12) top=Math.max(12,Math.min(vh-th-12,r.top+r.height/2-th/2));
+  let left=r.left+r.width/2-tw/2; left=Math.max(12,Math.min(vw-tw-12,left));
+  tip.style.left=left+'px'; tip.style.top=top+'px';
+}
+$('#tourNext').onclick=()=>{ tourI++; if(tourI>=TOUR.length) endTour(); else showTourStep(); };
+$('#tourSkip').onclick=endTour;
+$('#bTour').onclick=startTour;
+window.addEventListener('resize',()=>{ if(tourI>=0) placeTour(); });
+window.addEventListener('scroll',()=>{ if(tourI>=0) placeTour(); },{passive:true});
+function setLang(l){ lang=l; store.set('rd_lang',l); buildCards(); refreshUI(); if(tourI>=0) showTourStep(); }
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+$('#mRent').onclick=()=>setMode('rent'); $('#mBuy').onclick=()=>setMode('buy');
+$('#bNext').onclick=startWave;
+$('#bSpeed').onclick=()=>{ if(G){ G.speed=G.speed===1?2:G.speed===2?4:1; refreshUI(); } };
+$('#bPause').onclick=()=>{ if(G&&G.state==='play'){ G.paused=!G.paused; refreshUI(); } };
+$('#bMenu').onclick=()=>{ endTour(); G=null; myKey=null; $('#end').hidden=true; $('#menu').hidden=false; resize(); refreshUI(); };
+$('#bToMenu').onclick=$('#bMenu').onclick;
+$('#ph0').onclick=()=>newGame(0);
+$('#ph1').onclick=()=>newGame(1);
+$('#ph2').onclick=()=>{ if(unlocked) newGame(2); };
+$('#bRetry').onclick=()=>newGame(G.pi);
+$('#bNextPhase').onclick=()=>{ if(G) newGame(Math.min(2,G.pi+1)); };
+window.addEventListener('keydown',ev=>{
+  if(!G||(ev.target&&ev.target.closest&&ev.target.closest('input,textarea'))) return; const n=parseInt(ev.key,10);
+  if(G.tour){ if(ev.key==='Escape') endTour(); else if(ev.key==='Enter'||ev.key==='ArrowRight'){ ev.preventDefault(); $('#tourNext').click(); } return; }
+  if(n>=1&&n<=7) selectPick(ORDER[n-1]);
+  else if(ev.key===' '){ ev.preventDefault(); startWave(); }
+  else if(ev.key==='Escape'){ G.pick=null; G.sel=null; G.selCT=false; G.moveUnit=null; refreshUI(); }
+  else if(ev.key==='r'||ev.key==='R') setMode('rent');
+  else if(ev.key==='b'||ev.key==='B'||ev.key==='c'||ev.key==='C') setMode('buy');
+});
+
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(G&&G.state==='play'&&!G.paused&&!G.tour){ for(let i=0;i<G.speed;i++){ update(dt); if(G.state!=='play') break; } hudTick(); }
+  render(now/1000); requestAnimationFrame(frame);
+}
+window.__rd={get G(){return G},newGame,startWave,update,tap,setMode,trainUnit,forecast,finish,startTour,endTour,next:()=>$('#tourNext').click()};
+buildCards(); resize(); refreshUI(); initDB(); requestAnimationFrame(frame);
+})();
+</script>
+
+<script type="module">
+// Ranking compartilhado no Lovable Cloud. O jogo continua com fallback local se a rede falhar.
+const ENDPOINT='/api/public/raas-defender-ranking';
+let stopped=false, timer=null, lastPosition=null;
+async function fetchRows(){
+  const response=await fetch(ENDPOINT,{headers:{Accept:'application/json'}});
+  if(!response.ok) throw new Error(`ranking ${response.status}`);
+  const data=await response.json();
+  return Array.isArray(data.rows)?data.rows:[];
+}
+window.RaaSRank={
+  subscribe(cb){
+    const refresh=async()=>{ try{ cb(await fetchRows()); }catch(err){ console.warn('ranking',err); } };
+    stopped=false; refresh(); timer=window.setInterval(refresh,15000);
+    return ()=>{ stopped=true; if(timer) window.clearInterval(timer); timer=null; };
+  },
+  async save(entry){
+    const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(entry)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error||`ranking ${response.status}`);
+    lastPosition={rank:data.rank,total:data.total};
+    if(!stopped){ try{ sharedRows=await fetchRows(); renderRanks(); }catch(_){} }
+    return data.id;
+  },
+  async position(){ return lastPosition||{rank:1,total:1}; }
+};
+window.dispatchEvent(new Event('raasrank-ready'));
+</script>
+
+</body>
+</html>

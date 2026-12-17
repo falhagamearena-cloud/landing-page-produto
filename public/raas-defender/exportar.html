@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ranking RaaS Defender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08111d;--panel:#112136;--line:#24425f;--fg:#e9f0f8;--muted:#8ea4bd;--amber:#ffb81c;--ok:#34d399;--danger:#ff5b4f}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px}
+main{max-width:980px;margin:0 auto;padding-block:28px;padding-inline:16px;display:flex;flex-direction:column;gap:16px}
+h1{font-family:"Chakra Petch",sans-serif;font-size:28px;margin:0}
+h1 span{color:var(--amber)}
+p{margin:0;color:var(--muted);line-height:1.5}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;cursor:pointer;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-weight:600}
+button.primary{background:var(--amber);border-color:var(--amber);color:#1a1300}
+button.on{border-color:var(--amber);color:var(--amber)}
+#status{margin-left:auto;font-size:12px;color:var(--muted)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--panel);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td.n{font-family:"IBM Plex Mono",monospace;text-align:right}
+td.id{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.empty{padding:20px;color:var(--muted)}
+.err{color:var(--danger)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ranking <span>RaaS Defender</span></h1>
+  <p>Página interna para conferir e baixar o ranking. Página interna para conferir e baixar o ranking compartilhado do jogo.</p>
+  <div class="bar">
+    <button data-p="0" class="on">Piloto</button><button data-p="1">Fase 1</button><button data-p="2">Fase 2</button>
+    <button class="primary" id="csv">Baixar planilha (CSV para Excel)</button>
+    <span id="status">Carregando…</span>
+  </div>
+  <div class="wrap"><table><thead><tr><th>#</th><th>Nome</th><th>Empresa</th><th>Pontuação (R$ mil)</th><th>Market share</th><th>Entregues</th><th>Resultado</th><th>Data</th><th>ID</th></tr></thead><tbody id="rows"><tr><td colspan="9" class="empty">Carregando…</td></tr></tbody></table></div>
+</main>
+<script type="module">
+const ENDPOINT='/api/public/raas-defender-ranking', $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let all=[], phase=0;
+const fmtDate=ts=>ts?new Date(ts).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'}):'';
+function render(){
+  const rows=all.filter(r=>r.phase===phase).sort((a,b)=>b.score-a.score);
+  $('#rows').innerHTML=rows.length?rows.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.company)}</td><td class="n">${(r.score||0).toLocaleString('pt-BR')}</td><td class="n">${r.share??''}%</td><td class="n">${r.delivered??''}</td><td>${r.win?'Venceu':'Perdeu'}</td><td>${fmtDate(r.ts)}</td><td class="id">${esc(r.id)}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">Ninguém nesta fase ainda.</td></tr>';
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ phase=+b.dataset.p; document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+$('#csv').onclick=()=>{
+  const names=['Piloto','Fase 1','Fase 2'], q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['Fase','Posição','Nome','Empresa','Pontuação (R$ mil)','Market share (%)','Produtos entregues','Resultado','Data e hora','ID'].map(q).join(';')];
+  for(const p of [0,1,2]) all.filter(r=>r.phase===p).sort((a,b)=>b.score-a.score).forEach((r,i)=>lines.push([names[p],i+1,r.name,r.company,r.score,r.share,r.delivered,r.win?'Venceu':'Perdeu',fmtDate(r.ts),r.id].map(q).join(';')));
+  const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Ranking RaaS Defender.csv'; document.body.appendChild(a); a.click(); a.remove();
+};
+try{
+  const response=await fetch(ENDPOINT,{headers:{Accept:'application/json'}});
+  if(!response.ok) throw new Error(`ranking ${response.status}`);
+  const data=await response.json(); all=Array.isArray(data.rows)?data.rows:[]; render();
+  $('#status').textContent=`${all.length} partidas · atualizado ${new Date().toLocaleTimeString('pt-BR')}`;
+}catch(err){ $('#status').innerHTML='<span class="err">Não foi possível carregar o ranking compartilhado.</span>'; }
+</script>
+</body>
+</html>
